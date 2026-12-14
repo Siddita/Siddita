@@ -85,47 +85,108 @@ def pills(t, x, y, names):
 
 
 # 1. Hero ---------------------------------------------------------------
+# The owl makes a streak: it drops in from the top on the right, hops tile to tile
+# (crouch, spring, arc, squash) across different rows, lighting every tile it lands
+# on, stops halfway to look back at its trail, then jumps up and vanishes on the
+# left. The trail fades while it is gone, and the loop starts again.
+CELL, GAP = 22, 3
+PITCH = CELL + GAP
+
+
+def grid_cells(t, gy, cols, rows=7):
+    random.seed(7)
+    out = []
+    for c in range(cols):
+        for r in range(rows):
+            x, y, roll = c * PITCH + 2, gy + r * PITCH, random.random()
+            if roll < 0.15:
+                out.append(f'<rect class="tw" style="animation-delay:{random.uniform(0,6):.2f}s" x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="3" fill="{random.choice(t["grid"][:2])}"/>')   # soft blues only: strong blue is the owl's trail
+            elif roll < 0.6:
+                out.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="3" fill="{random.choice(t["greys"])}"/>')
+    return "".join(out)
+
+
+def hopper(t, gy, path, rest_at, s=0.45, hop=0.48, ground=0.32):
+    """Markup and CSS for the streak-making owl. path = [(col, row), ...] right to left."""
+    def spot(c, r):                       # owl translate so its feet sit on tile (c, r)
+        return c * PITCH + 2 + CELL / 2 - 80 * s, gy + r * PITCH + CELL - 158 * s
+    pos, sq, look, tilt, lands = [], [], [], [], []
+    x0, y0 = spot(*path[0])
+    pos += [(0, x0, y0 - 70, "cubic-bezier(.5,0,.8,.4)"), (0.55, x0, y0, None)]
+    look += [(0, 0, 5), (0.6, 0, 5), (0.8, -5, 0)]
+    sq += [(0.5, .94, 1.08), (0.55, 1.2, .8), (0.67, .96, 1.04), (0.75, 1, 1)]
+    lands.append((0.55, path[0]))
+    now = 0.55 + ground
+    for i in range(1, len(path)):
+        if i - 1 == rest_at:              # stop and look back at the trail
+            look += [(now, -5, 0), (now + 0.25, 6, 0), (now + 0.9, 6, 0), (now + 1.15, 0, 5), (now + 1.5, 0, 5), (now + 1.75, -5, 0)]
+            tilt += [(now, 0), (now + 0.25, 9), (now + 0.9, 9), (now + 1.15, -4), (now + 1.5, -4), (now + 1.75, 0)]
+            now += 1.9
+        (xa, ya), (xb, yb) = spot(*path[i - 1]), spot(*path[i])
+        sq += [(now - 0.14, 1, 1), (now - 0.02, 1.14, .86), (now + 0.08, .9, 1.12), (now + hop - 0.05, .94, 1.08),
+               (now + hop, 1.2, .8), (now + hop + 0.12, .96, 1.04), (now + hop + 0.2, 1, 1)]
+        pos += [(now, xa, ya, "cubic-bezier(.3,.7,.5,1)"), (now + hop / 2, (xa + xb) / 2, min(ya, yb) - 20, "cubic-bezier(.5,0,.7,.3)"), (now + hop, xb, yb, None)]
+        lands.append((now + hop, path[i]))
+        now += hop + ground
+    # crouch, spring up and vanish
+    xe, ye = spot(*path[-1])
+    sq += [(now, 1, 1), (now + 0.15, 1.16, .84), (now + 0.25, .86, 1.16)]
+    pos += [(now + 0.15, xe, ye, "cubic-bezier(.2,.6,.4,1)"), (now + 0.65, xe, ye - 60, None)]
+    look += [(now, -5, 0), (now + 0.15, 0, -6)]
+    vis_end = now + 0.3
+    fade_a, fade_b = vis_end + 0.4, vis_end + 1.3
+    D = fade_b + 0.6
+    P = lambda sec: f"{sec / D * 100:.3f}%"
+
+    def frames(items, fmt):
+        items = sorted(items, key=lambda k: k[0])
+        out = [f"0% {{ {fmt(items[0])} }}"] if items[0][0] > 0 else []
+        out += [f"{P(k[0])} {{ {fmt(k)} }}" for k in items]
+        out.append(f"100% {{ {fmt(items[-1])} }}")
+        return " ".join(out)
+    pos_fmt = lambda k: f"transform: translate({k[1]:.1f}px,{k[2]:.1f}px)" + (f"; animation-timing-function: {k[3]}" if k[3] else "")
+    css = [f".pos {{ animation: pos {D:.2f}s linear infinite; }}",
+           f"@keyframes pos {{ {frames(pos, pos_fmt)} }}",
+           f".vis {{ animation: vis {D:.2f}s linear infinite; }}",
+           f"@keyframes vis {{ 0%,{P(0.28)} {{ opacity: 0 }} {P(0.42)} {{ opacity: 1 }} {P(vis_end - 0.12)} {{ opacity: 1 }} {P(vis_end)},100% {{ opacity: 0 }} }}",
+           f".sq {{ transform-box: fill-box; transform-origin: 50% 100%; animation: sq {D:.2f}s linear infinite; }}",
+           f"@keyframes sq {{ {frames(sq, lambda k: f'transform: scale({k[1]},{k[2]})')} }}",
+           f".tilt {{ transform-box: fill-box; transform-origin: 50% 100%; animation: tilt {D:.2f}s ease-in-out infinite; }}",
+           f"@keyframes tilt {{ {frames(tilt or [(0, 0)], lambda k: f'transform: rotate({k[1]}deg)')} }}",
+           f".pupils {{ animation: look {D:.2f}s ease-in-out infinite; }}",
+           f"@keyframes look {{ {frames(look, lambda k: f'transform: translate({k[1]}px,{k[2]}px)')} }}",
+           ".lids { transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: blink 3.5s infinite; }",
+           "@keyframes blink { 0%,90%,100% { transform: scaleY(0) } 94% { transform: scaleY(1) } }",
+           ".tw { animation: tw 6s ease-in-out infinite; }",
+           "@keyframes tw { 0%,100% { opacity: 1 } 45% { opacity: .2 } 60% { opacity: 1 } }"]
+    marks = []
+    for i, (L, (c, r)) in enumerate(lands):
+        x, y = c * PITCH + 2, gy + r * PITCH
+        css.append(f".l{i} {{ transform-box: fill-box; transform-origin: center; animation: l{i} {D:.2f}s linear infinite; }}")
+        css.append(f"@keyframes l{i} {{ 0%,{P(L - 0.01)} {{ opacity: 0; transform: scale(.6) }} {P(L)} {{ opacity: 1; transform: scale(1.35) }} "
+                   f"{P(L + 0.25)},{P(fade_a + i * 0.04)} {{ opacity: .9; transform: scale(1) }} {P(fade_b)},100% {{ opacity: 0; transform: scale(1) }} }}")
+        css.append(f".r{i} {{ transform-box: fill-box; transform-origin: center; animation: r{i} {D:.2f}s ease-out infinite; }}")
+        css.append(f"@keyframes r{i} {{ 0%,{P(L - 0.01)} {{ opacity: 0; transform: scale(1) }} {P(L)} {{ opacity: .9; transform: scale(1) }} "
+                   f"{P(L + 0.5)},100% {{ opacity: 0; transform: scale(2.4) }} }}")
+        marks.append(f'<rect class="l{i}" x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="3" fill="{t["accent"]}"/>'
+                     f'<rect class="r{i}" x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="4" fill="none" stroke="{t["accent"]}" stroke-width="2"/>')
+    owl_svg = (f'<g class="pos"><g class="vis"><g class="sq"><g class="tilt">{owl(0, 0, s, t["owl"])}</g></g></g></g>')
+    return "".join(marks) + owl_svg, "\n".join(css)
+
+
 def hero():
-    H, gy, cell, gap = 500, 318, 22, 3
-    css = """
-.tw { animation: tw 6s ease-in-out infinite; }
-@keyframes tw { 0%,100% { opacity: 1 } 45% { opacity: .2 } 60% { opacity: 1 } }
-.trip { animation: trip 16s ease-in-out infinite; }
-@keyframes trip { 0% { transform: translate(230px,0px); opacity: 1 } 15%,20% { transform: translate(-170px,0px); opacity: 1 } 27% { transform: translate(-170px,-40px); opacity: 1 } 30%,35% { transform: translate(-170px,-40px); opacity: 0 } 35.1% { transform: translate(-620px,-45px); opacity: 0 } 38% { transform: translate(-620px,-45px); opacity: 1 } 44% { transform: translate(-620px,0px); opacity: 1 } 46% { transform: translate(-620px,-10px); opacity: 1 } 48%,70% { transform: translate(-620px,0px); opacity: 1 } 85%,100% { transform: translate(-1130px,0px); opacity: 1 } }
-.snoop { transform-box: fill-box; transform-origin: 50% 100%; animation: tilt 16s ease-in-out infinite; }
-@keyframes tilt { 0%,50% { transform: rotate(0deg) } 53%,56% { transform: rotate(-11deg) } 60%,63% { transform: rotate(9deg) } 67%,100% { transform: rotate(0deg) } }
-.pupils { animation: look 16s ease-in-out infinite; }
-@keyframes look { 0%,14% { transform: translate(-7px,0px) } 17%,30% { transform: translate(0px,-6px) } 36%,48% { transform: translate(0px,6px) } 51%,55% { transform: translate(-7px,0px) } 58%,62% { transform: translate(7px,0px) } 65%,68% { transform: translate(0px,6px) } 71%,100% { transform: translate(-7px,0px) } }
-.huh { animation: huh 16s ease-out infinite; }
-@keyframes huh { 0%,49% { opacity: 0; transform: translateY(8px) } 52%,68% { opacity: 1; transform: none } 71%,100% { opacity: 0; transform: translateY(8px) } }
-  25% { transform: translate(-40px,-214px) } 52%,60% { transform: translate(-830px,-214px) }
-  84% { transform: translate(-40px,-214px) } 91% { transform: translate(0,0) } 97%,100% { transform: translate(0,190px) } }
-.waddle { transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }
-@keyframes waddle { from { transform: rotate(-5deg) } to { transform: rotate(5deg) } }
-.lids { transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: blink 3.5s infinite; }
-@keyframes blink { 0%,90%,100% { transform: scaleY(0) } 94% { transform: scaleY(1) } }
-"""
+    H, gy = 500, 318
+    path = [(44, 5), (40, 6), (36, 4), (32, 5), (28, 3), (24, 5), (20, 6), (16, 4), (12, 5), (8, 3), (4, 4)]
     def inner(t):
-        random.seed(7)
-        cells = []
-        for c in range(48):
-            for r in range(7):
-                x, y, roll = c * (cell + gap) + 2, gy + r * (cell + gap), random.random()
-                if roll < 0.15:
-                    cells.append(f'<rect class="tw" style="animation-delay:{random.uniform(0,6):.2f}s" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{random.choice(t["grid"])}"/>')
-                elif roll < 0.6:
-                    cells.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{random.choice(t["greys"])}"/>')
-        cx, cy = 900 + 80, gy + 6 + 92
-        return f"""<defs><radialGradient id="soft"><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-</defs>
-<g><g class="in">
+        owl_part, _ = hopper(t, gy, path, rest_at=5)
+        return f"""<g class="in">
 <text x="{PAD}" y="76" font-size="22" fill="{t['muted']}">Hi, I'm Siddita Varma</text>
 <text x="{PAD}" y="130" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("Business Analyst | Software Analyst & Developer")}</text>
 <text x="{PAD}" y="180" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("SQL, Python & AI Automation | Event Host & Judge")}</text>
 <text x="{PAD}" y="232" font-size="36" font-family="{SERIF}" font-style="italic" fill="{t['accent']}">Founder, Siddita Labs</text>
 <text x="{PAD}" y="272" font-size="22" fill="{t['muted']}">Digital products to help students learn AI for free · Tech creator with 400K+ views</text>
-</g>
-</g>{''.join(cells)}<g class="trip"><g class="snoop"><g class="waddle">{owl(1000, gy + 50, 0.72, t['owl'])}</g><text class="huh" x="{1000+80*0.72+30}" y="{gy+46}" font-size="34" font-weight="700" font-family="{SERIF}" fill="{t['accent']}">?</text></g></g>"""
+</g>{grid_cells(t, gy, 48)}{owl_part}"""
+    css = hopper(THEMES["light"], gy, path, rest_at=5)[1]
     panel("hero", H, inner, css)
 
 
@@ -369,48 +430,20 @@ def mheader(t, title, sub):
 
 
 def hero_m():
-    H, gy, cell, gap, s = 560, 388, 22, 3, 0.7
-    ox = 362
-    css = f"""
-.tw {{ animation: tw 6s ease-in-out infinite; }}
-@keyframes tw {{ 0%,100% {{ opacity: 1 }} 45% {{ opacity: .2 }} 60% {{ opacity: 1 }} }}
-.trip {{ animation: trip 15s ease-in-out infinite; }}
-@keyframes trip {{ 0% {{ transform: translate(130px,0px); opacity: 1 }} 15%,20% {{ transform: translate(-120px,0px); opacity: 1 }} 27% {{ transform: translate(-120px,-45px); opacity: 1 }} 30%,35% {{ transform: translate(-120px,-45px); opacity: 0 }} 35.1% {{ transform: translate(-210px,-48px); opacity: 0 }} 38% {{ transform: translate(-210px,-48px); opacity: 1 }} 44% {{ transform: translate(-210px,0px); opacity: 1 }} 46% {{ transform: translate(-210px,-10px); opacity: 1 }} 48%,70% {{ transform: translate(-210px,0px); opacity: 1 }} 85%,100% {{ transform: translate(-470px,0px); opacity: 1 }} }}
-.snoop {{ transform-box: fill-box; transform-origin: 50% 100%; animation: tilt 15s ease-in-out infinite; }}
-@keyframes tilt {{ 0%,50% {{ transform: rotate(0deg) }} 53%,56% {{ transform: rotate(-11deg) }} 60%,63% {{ transform: rotate(9deg) }} 67%,100% {{ transform: rotate(0deg) }} }}
-.pupils {{ animation: look 15s ease-in-out infinite; }}
-@keyframes look {{ 0%,14% {{ transform: translate(-7px,0px) }} 17%,30% {{ transform: translate(0px,-6px) }} 36%,48% {{ transform: translate(0px,6px) }} 51%,55% {{ transform: translate(-7px,0px) }} 58%,62% {{ transform: translate(7px,0px) }} 65%,68% {{ transform: translate(0px,6px) }} 71%,100% {{ transform: translate(-7px,0px) }} }}
-.huh {{ animation: huh 15s ease-out infinite; }}
-@keyframes huh {{ 0%,49% {{ opacity: 0; transform: translateY(8px) }} 52%,68% {{ opacity: 1; transform: none }} 71%,100% {{ opacity: 0; transform: translateY(8px) }} }}
-  25% {{ transform: translate(-6px,-178px) }} 52%,60% {{ transform: translate(-318px,-178px) }}
-  84% {{ transform: translate(-6px,-178px) }} 91% {{ transform: translate(0,0) }} 97%,100% {{ transform: translate(0,170px) }} }}
-.waddle {{ transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }}
-@keyframes waddle {{ from {{ transform: rotate(-5deg) }} to {{ transform: rotate(5deg) }} }}
-.lids {{ transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: blink 3.5s infinite; }}
-@keyframes blink {{ 0%,90%,100% {{ transform: scaleY(0) }} 94% {{ transform: scaleY(1) }} }}
-"""
+    H, gy = 560, 388
+    path = [(17, 5), (14, 4), (11, 3), (8, 4), (5, 5), (2, 4)]
     lines = [("Business Analyst", "ink", ""), ("Software Analyst & Developer", "ink", ""),
              ("SQL, Python & AI Automation", "ink", ""), ("Event Host & Judge", "ink", ""),
              ("Founder, Siddita Labs", "accent", "italic")]
     sub = ["Digital products to help students", "learn AI for free · 400K+ views"]
     def inner(t):
-        random.seed(7)
-        cells = []
-        for c in range(20):
-            for r in range(7):
-                x, y, roll = c * (cell + gap) + 2, gy + r * (cell + gap), random.random()
-                if roll < 0.15:
-                    cells.append(f'<rect class="tw" style="animation-delay:{random.uniform(0,6):.2f}s" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{random.choice(t["grid"])}"/>')
-                elif roll < 0.6:
-                    cells.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{random.choice(t["greys"])}"/>')
-        cx, cy = ox + 80 * s, gy + 4 + 92 * s
+        owl_part, _ = hopper(t, gy, path, rest_at=3, hop=0.45)
         text = "".join(f'<text x="{MP}" y="{110+i*40+(10 if i >= 4 else 0)}" font-size="29" font-family="{SERIF}" font-style="{st or "normal"}" fill="{t[col]}">{esc(l)}</text>'
                        for i, (l, col, st) in enumerate(lines))
         text += "".join(f'<text x="{MP}" y="{318+j*28}" font-size="20" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(sub))
-        return f"""<defs><radialGradient id="soft"><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-</defs>
-<g><g class="in"><text x="{MP}" y="62" font-size="21" fill="{t['muted']}">Hi, I'm Siddita Varma</text>{text}</g></g>
-{''.join(cells)}<g class="trip"><g class="snoop"><g class="waddle">{owl(ox, gy + 58, 0.6, t['owl'])}</g><text class="huh" x="{ox+80*0.6+24}" y="{gy+52}" font-size="30" font-weight="700" font-family="{SERIF}" fill="{t['accent']}">?</text></g></g>"""
+        return f"""<g class="in"><text x="{MP}" y="62" font-size="21" fill="{t['muted']}">Hi, I'm Siddita Varma</text>{text}</g>
+{grid_cells(t, gy, 20)}{owl_part}"""
+    css = hopper(THEMES["light"], gy, path, rest_at=3, hop=0.45)[1]
     panel("hero-m", H, inner, css, MW)
 
 
