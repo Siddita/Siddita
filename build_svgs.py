@@ -90,16 +90,20 @@ def hero():
     css = """
 .tw { animation: tw 6s ease-in-out infinite; }
 @keyframes tw { 0%,100% { opacity: 1 } 45% { opacity: .2 } 60% { opacity: 1 } }
-.trip { animation: trip 25s ease-in-out infinite; }
-@keyframes trip { 0.00% { transform: translate(0px,140px); opacity: 0 } 0.80% { transform: translate(0px,140px); opacity: 1 } 4.00% { transform: translate(0px,0px) } 6.60% { transform: translate(0px,-40px) } 9.20% { transform: translate(0px,0px) } 11.80% { transform: translate(0px,-40px) } 14.40% { transform: translate(0px,0px) } 18.00% { transform: translate(0px,140px); opacity: 1 } 19.20% { transform: translate(0px,140px); opacity: 0 } 20.00% { transform: translate(-900px,140px); opacity: 0 } 20.80% { transform: translate(-900px,140px); opacity: 1 } 24.00% { transform: translate(-900px,0px) } 26.60% { transform: translate(-900px,-40px) } 29.20% { transform: translate(-900px,0px) } 31.80% { transform: translate(-900px,-40px) } 34.40% { transform: translate(-900px,0px) } 38.00% { transform: translate(-900px,140px); opacity: 1 } 39.20% { transform: translate(-900px,140px); opacity: 0 } 40.00% { transform: translate(-330px,140px); opacity: 0 } 40.80% { transform: translate(-330px,140px); opacity: 1 } 44.00% { transform: translate(-330px,0px) } 46.60% { transform: translate(-330px,-40px) } 49.20% { transform: translate(-330px,0px) } 51.80% { transform: translate(-330px,-40px) } 54.40% { transform: translate(-330px,0px) } 58.00% { transform: translate(-330px,140px); opacity: 1 } 59.20% { transform: translate(-330px,140px); opacity: 0 } 60.00% { transform: translate(-720px,140px); opacity: 0 } 60.80% { transform: translate(-720px,140px); opacity: 1 } 64.00% { transform: translate(-720px,0px) } 66.60% { transform: translate(-720px,-40px) } 69.20% { transform: translate(-720px,0px) } 71.80% { transform: translate(-720px,-40px) } 74.40% { transform: translate(-720px,0px) } 78.00% { transform: translate(-720px,140px); opacity: 1 } 79.20% { transform: translate(-720px,140px); opacity: 0 } 80.00% { transform: translate(-520px,140px); opacity: 0 } 80.80% { transform: translate(-520px,140px); opacity: 1 } 84.00% { transform: translate(-520px,0px) } 86.60% { transform: translate(-520px,-40px) } 89.20% { transform: translate(-520px,0px) } 91.80% { transform: translate(-520px,-40px) } 94.40% { transform: translate(-520px,0px) } 98.00% { transform: translate(-520px,140px); opacity: 1 } 99.20% { transform: translate(-520px,140px); opacity: 0 } 100% { transform: translate(0px,140px); opacity: 0 } }
+.trip { animation: trip 16s ease-in-out infinite; }
+@keyframes trip { 0% { transform: translate(230px,0px) } 11% { transform: translate(-170px,0px) } 39% { transform: translate(-170px,0px) } 49.9% { transform: translate(230px,0px) } 50% { transform: translate(-1130px,-8px) } 61% { transform: translate(-840px,-8px) } 89% { transform: translate(-840px,-8px) } 100% { transform: translate(-1130px,-8px) } }
+.snoop { transform-box: fill-box; transform-origin: 50% 100%; animation: tilt 16s ease-in-out infinite; }
+@keyframes tilt { 0%,13% { transform: rotate(0deg) } 17%,22% { transform: rotate(-11deg) } 26%,31% { transform: rotate(9deg) } 35%,50% { transform: rotate(0deg) } 63% { transform: rotate(0deg) } 67%,72% { transform: rotate(11deg) } 76%,81% { transform: rotate(-9deg) } 85%,100% { transform: rotate(0deg) } }
+.pupils { animation: look 16s ease-in-out infinite; }
+@keyframes look { 0%,15% { transform: translate(-7px,0px) } 18%,22% { transform: translate(7px,0px) } 26%,34% { transform: translate(0px,6px) } 38%,49.9% { transform: translate(7px,0px) } 50%,65% { transform: translate(7px,0px) } 68%,72% { transform: translate(-7px,0px) } 76%,84% { transform: translate(0px,6px) } 88%,100% { transform: translate(-7px,0px) } }
+.huh { animation: huh 16s ease-out infinite; }
+@keyframes huh { 0%,14% { opacity: 0; transform: translateY(8px) } 17%,35% { opacity: 1; transform: none } 38%,64% { opacity: 0 } 67%,85% { opacity: 1; transform: none } 88%,100% { opacity: 0; transform: translateY(8px) } }
   25% { transform: translate(-40px,-214px) } 52%,60% { transform: translate(-830px,-214px) }
   84% { transform: translate(-40px,-214px) } 91% { transform: translate(0,0) } 97%,100% { transform: translate(0,190px) } }
 .waddle { transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }
 @keyframes waddle { from { transform: rotate(-5deg) } to { transform: rotate(5deg) } }
 .lids { transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: blink 3.5s infinite; }
 @keyframes blink { 0%,90%,100% { transform: scaleY(0) } 94% { transform: scaleY(1) } }
-.pupils { animation: look 7s ease-in-out infinite; }
-@keyframes look { 0%,30% { transform: none } 40%,60% { transform: translateX(-7px) } 70%,100% { transform: translateX(3px) } }
 """
     def inner(t):
         random.seed(7)
@@ -121,7 +125,7 @@ def hero():
 <text x="{PAD}" y="232" font-size="36" font-family="{SERIF}" font-style="italic" fill="{t['accent']}">Founder, Siddita Labs</text>
 <text x="{PAD}" y="272" font-size="22" fill="{t['muted']}">Digital products to help students learn AI for free · Tech creator with 400K+ views</text>
 </g>
-</g>{''.join(cells)}<g class="trip"><g class="waddle">{owl(1000, gy + 50, 0.72, t['owl'])}</g></g>"""
+</g>{''.join(cells)}<g class="trip"><g class="snoop"><g class="waddle">{owl(1000, gy + 50, 0.72, t['owl'])}</g><text class="huh" x="{1000+80*0.72+30}" y="{gy+46}" font-size="34" font-weight="700" font-family="{SERIF}" fill="{t['accent']}">?</text></g></g>"""
     panel("hero", H, inner, css)
 
 
@@ -370,8 +374,14 @@ def hero_m():
     css = f"""
 .tw {{ animation: tw 6s ease-in-out infinite; }}
 @keyframes tw {{ 0%,100% {{ opacity: 1 }} 45% {{ opacity: .2 }} 60% {{ opacity: 1 }} }}
-.trip {{ animation: trip 22s ease-in-out infinite; }}
-@keyframes trip {{ 0.00% {{ transform: translate(0px,130px); opacity: 0 }} 0.80% {{ transform: translate(0px,130px); opacity: 1 }} 4.00% {{ transform: translate(0px,0px) }} 6.60% {{ transform: translate(0px,-46px) }} 9.20% {{ transform: translate(0px,0px) }} 11.80% {{ transform: translate(0px,-46px) }} 14.40% {{ transform: translate(0px,0px) }} 18.00% {{ transform: translate(0px,130px); opacity: 1 }} 19.20% {{ transform: translate(0px,130px); opacity: 0 }} 20.00% {{ transform: translate(-320px,130px); opacity: 0 }} 20.80% {{ transform: translate(-320px,130px); opacity: 1 }} 24.00% {{ transform: translate(-320px,0px) }} 26.60% {{ transform: translate(-320px,-46px) }} 29.20% {{ transform: translate(-320px,0px) }} 31.80% {{ transform: translate(-320px,-46px) }} 34.40% {{ transform: translate(-320px,0px) }} 38.00% {{ transform: translate(-320px,130px); opacity: 1 }} 39.20% {{ transform: translate(-320px,130px); opacity: 0 }} 40.00% {{ transform: translate(-120px,130px); opacity: 0 }} 40.80% {{ transform: translate(-120px,130px); opacity: 1 }} 44.00% {{ transform: translate(-120px,0px) }} 46.60% {{ transform: translate(-120px,-46px) }} 49.20% {{ transform: translate(-120px,0px) }} 51.80% {{ transform: translate(-120px,-46px) }} 54.40% {{ transform: translate(-120px,0px) }} 58.00% {{ transform: translate(-120px,130px); opacity: 1 }} 59.20% {{ transform: translate(-120px,130px); opacity: 0 }} 60.00% {{ transform: translate(-260px,130px); opacity: 0 }} 60.80% {{ transform: translate(-260px,130px); opacity: 1 }} 64.00% {{ transform: translate(-260px,0px) }} 66.60% {{ transform: translate(-260px,-46px) }} 69.20% {{ transform: translate(-260px,0px) }} 71.80% {{ transform: translate(-260px,-46px) }} 74.40% {{ transform: translate(-260px,0px) }} 78.00% {{ transform: translate(-260px,130px); opacity: 1 }} 79.20% {{ transform: translate(-260px,130px); opacity: 0 }} 80.00% {{ transform: translate(-60px,130px); opacity: 0 }} 80.80% {{ transform: translate(-60px,130px); opacity: 1 }} 84.00% {{ transform: translate(-60px,0px) }} 86.60% {{ transform: translate(-60px,-46px) }} 89.20% {{ transform: translate(-60px,0px) }} 91.80% {{ transform: translate(-60px,-46px) }} 94.40% {{ transform: translate(-60px,0px) }} 98.00% {{ transform: translate(-60px,130px); opacity: 1 }} 99.20% {{ transform: translate(-60px,130px); opacity: 0 }} 100% {{ transform: translate(0px,130px); opacity: 0 }} }}
+.trip {{ animation: trip 15s ease-in-out infinite; }}
+@keyframes trip {{ 0% {{ transform: translate(130px,0px) }} 11% {{ transform: translate(-120px,0px) }} 39% {{ transform: translate(-120px,0px) }} 49.9% {{ transform: translate(130px,0px) }} 50% {{ transform: translate(-470px,-12px) }} 61% {{ transform: translate(-260px,-12px) }} 89% {{ transform: translate(-260px,-12px) }} 100% {{ transform: translate(-470px,-12px) }} }}
+.snoop {{ transform-box: fill-box; transform-origin: 50% 100%; animation: tilt 15s ease-in-out infinite; }}
+@keyframes tilt {{ 0%,13% {{ transform: rotate(0deg) }} 17%,22% {{ transform: rotate(-11deg) }} 26%,31% {{ transform: rotate(9deg) }} 35%,50% {{ transform: rotate(0deg) }} 63% {{ transform: rotate(0deg) }} 67%,72% {{ transform: rotate(11deg) }} 76%,81% {{ transform: rotate(-9deg) }} 85%,100% {{ transform: rotate(0deg) }} }}
+.pupils {{ animation: look 15s ease-in-out infinite; }}
+@keyframes look {{ 0%,15% {{ transform: translate(-7px,0px) }} 18%,22% {{ transform: translate(7px,0px) }} 26%,34% {{ transform: translate(0px,6px) }} 38%,49.9% {{ transform: translate(7px,0px) }} 50%,65% {{ transform: translate(7px,0px) }} 68%,72% {{ transform: translate(-7px,0px) }} 76%,84% {{ transform: translate(0px,6px) }} 88%,100% {{ transform: translate(-7px,0px) }} }}
+.huh {{ animation: huh 15s ease-out infinite; }}
+@keyframes huh {{ 0%,14% {{ opacity: 0; transform: translateY(8px) }} 17%,35% {{ opacity: 1; transform: none }} 38%,64% {{ opacity: 0 }} 67%,85% {{ opacity: 1; transform: none }} 88%,100% {{ opacity: 0; transform: translateY(8px) }} }}
   25% {{ transform: translate(-6px,-178px) }} 52%,60% {{ transform: translate(-318px,-178px) }}
   84% {{ transform: translate(-6px,-178px) }} 91% {{ transform: translate(0,0) }} 97%,100% {{ transform: translate(0,170px) }} }}
 .waddle {{ transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }}
@@ -400,7 +410,7 @@ def hero_m():
         return f"""<defs><radialGradient id="soft"><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 </defs>
 <g><g class="in"><text x="{MP}" y="62" font-size="21" fill="{t['muted']}">Hi, I'm Siddita Varma</text>{text}</g></g>
-{''.join(cells)}<g class="trip"><g class="waddle">{owl(ox, gy + 58, 0.6, t['owl'])}</g></g>"""
+{''.join(cells)}<g class="trip"><g class="snoop"><g class="waddle">{owl(ox, gy + 58, 0.6, t['owl'])}</g><text class="huh" x="{ox+80*0.6+24}" y="{gy+52}" font-size="30" font-weight="700" font-family="{SERIF}" fill="{t['accent']}">?</text></g></g>"""
     panel("hero-m", H, inner, css, MW)
 
 
