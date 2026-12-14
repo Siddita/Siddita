@@ -90,10 +90,8 @@ def hero():
     css = """
 .tw { animation: tw 6s ease-in-out infinite; }
 @keyframes tw { 0%,100% { opacity: 1 } 45% { opacity: .2 } 60% { opacity: 1 } }
-.trip { animation: trip 16s ease-in-out infinite; }
-@keyframes trip {
-  0%,5% { transform: translate(0,190px) } 12%,16% { transform: translate(0,0) }
-  46%,54% { transform: translate(-830px,0) } 84%,88% { transform: translate(0,0) } 95%,100% { transform: translate(0,190px) } }
+.trip { animation: trip 27s ease-in-out infinite; }
+@keyframes trip { 0.0%,4.4% { transform: translate(0px,0px) } 11.1%,15.6% { transform: translate(-230px,-42px) } 22.2%,26.7% { transform: translate(-470px,-8px) } 33.3%,37.8% { transform: translate(-700px,-40px) } 44.4%,48.9% { transform: translate(-930px,-4px) } 55.6%,60.0% { transform: translate(-760px,-20px) } 66.7%,71.1% { transform: translate(-520px,-44px) } 77.8%,82.2% { transform: translate(-300px,-6px) } 88.9%,93.3% { transform: translate(-110px,-36px) } 100% { transform: translate(0px,0px) } }
   25% { transform: translate(-40px,-214px) } 52%,60% { transform: translate(-830px,-214px) }
   84% { transform: translate(-40px,-214px) } 91% { transform: translate(0,0) } 97%,100% { transform: translate(0,190px) } }
 .waddle { transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }
@@ -122,7 +120,7 @@ def hero():
 <text x="{PAD}" y="184" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("SQL, Python & AI Automation | Event Host & Judge")}</text>
 <text x="{PAD}" y="236" font-size="36" font-family="{SERIF}" font-style="italic" fill="{t['accent']}">Tech Creator with 400K+ Views across YouTube and Instagram</text>
 </g>
-</g>{''.join(cells)}<g class="trip"><g class="waddle">{owl(900, gy + 6, 1.0, t['owl'])}</g></g>"""
+</g>{''.join(cells)}<g class="trip"><g class="waddle">{owl(1000, gy + 50, 0.72, t['owl'])}</g></g>"""
     panel("hero", H, inner, css)
 
 
@@ -342,14 +340,12 @@ def mheader(t, title, sub):
 
 def hero_m():
     H, gy, cell, gap, s = 530, 362, 22, 3, 0.7
-    ox = 350
+    ox = 362
     css = f"""
 .tw {{ animation: tw 6s ease-in-out infinite; }}
 @keyframes tw {{ 0%,100% {{ opacity: 1 }} 45% {{ opacity: .2 }} 60% {{ opacity: 1 }} }}
-.trip {{ animation: trip 16s ease-in-out infinite; }}
-@keyframes trip {{
-  0%,5% {{ transform: translate(0,170px) }} 12%,16% {{ transform: translate(0,0) }}
-  46%,54% {{ transform: translate(-318px,0) }} 84%,88% {{ transform: translate(0,0) }} 95%,100% {{ transform: translate(0,170px) }} }}
+.trip {{ animation: trip 24s ease-in-out infinite; }}
+@keyframes trip {{ 0.0%,6.7% {{ transform: translate(0px,0px) }} 16.7%,23.3% {{ transform: translate(-120px,-50px) }} 33.3%,40.0% {{ transform: translate(-250px,-8px) }} 50.0%,56.7% {{ transform: translate(-330px,-46px) }} 66.7%,73.3% {{ transform: translate(-200px,-26px) }} 83.3%,90.0% {{ transform: translate(-70px,-52px) }} 100% {{ transform: translate(0px,0px) }} }}
   25% {{ transform: translate(-6px,-178px) }} 52%,60% {{ transform: translate(-318px,-178px) }}
   84% {{ transform: translate(-6px,-178px) }} 91% {{ transform: translate(0,0) }} 97%,100% {{ transform: translate(0,170px) }} }}
 .waddle {{ transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }}
@@ -376,7 +372,7 @@ def hero_m():
         return f"""<defs><radialGradient id="soft"><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 </defs>
 <g><g class="in"><text x="{MP}" y="62" font-size="21" fill="{t['muted']}">Hi, I'm Siddita Varma</text>{text}</g></g>
-{''.join(cells)}<g class="trip"><g class="waddle">{owl(ox, gy + 4, s, t['owl'])}</g></g>"""
+{''.join(cells)}<g class="trip"><g class="waddle">{owl(ox, gy + 58, 0.6, t['owl'])}</g></g>"""
     panel("hero-m", H, inner, css, MW)
 
 
