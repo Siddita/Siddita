@@ -91,13 +91,13 @@ def hero():
 .tw { animation: tw 6s ease-in-out infinite; }
 @keyframes tw { 0%,100% { opacity: 1 } 45% { opacity: .2 } 60% { opacity: 1 } }
 .trip { animation: trip 16s ease-in-out infinite; }
-@keyframes trip { 0% { transform: translate(230px,0px) } 11% { transform: translate(-170px,0px) } 39% { transform: translate(-170px,0px) } 49.9% { transform: translate(230px,0px) } 50% { transform: translate(-1130px,-8px) } 61% { transform: translate(-840px,-8px) } 89% { transform: translate(-840px,-8px) } 100% { transform: translate(-1130px,-8px) } }
+@keyframes trip { 0% { transform: translate(230px,0px); opacity: 1 } 15%,20% { transform: translate(-170px,0px); opacity: 1 } 27% { transform: translate(-170px,-40px); opacity: 1 } 30%,35% { transform: translate(-170px,-40px); opacity: 0 } 35.1% { transform: translate(-620px,-45px); opacity: 0 } 38% { transform: translate(-620px,-45px); opacity: 1 } 44% { transform: translate(-620px,0px); opacity: 1 } 46% { transform: translate(-620px,-10px); opacity: 1 } 48%,70% { transform: translate(-620px,0px); opacity: 1 } 85%,100% { transform: translate(-1130px,0px); opacity: 1 } }
 .snoop { transform-box: fill-box; transform-origin: 50% 100%; animation: tilt 16s ease-in-out infinite; }
-@keyframes tilt { 0%,13% { transform: rotate(0deg) } 17%,22% { transform: rotate(-11deg) } 26%,31% { transform: rotate(9deg) } 35%,50% { transform: rotate(0deg) } 63% { transform: rotate(0deg) } 67%,72% { transform: rotate(11deg) } 76%,81% { transform: rotate(-9deg) } 85%,100% { transform: rotate(0deg) } }
+@keyframes tilt { 0%,50% { transform: rotate(0deg) } 53%,56% { transform: rotate(-11deg) } 60%,63% { transform: rotate(9deg) } 67%,100% { transform: rotate(0deg) } }
 .pupils { animation: look 16s ease-in-out infinite; }
-@keyframes look { 0%,15% { transform: translate(-7px,0px) } 18%,22% { transform: translate(7px,0px) } 26%,34% { transform: translate(0px,6px) } 38%,49.9% { transform: translate(7px,0px) } 50%,65% { transform: translate(7px,0px) } 68%,72% { transform: translate(-7px,0px) } 76%,84% { transform: translate(0px,6px) } 88%,100% { transform: translate(-7px,0px) } }
+@keyframes look { 0%,14% { transform: translate(-7px,0px) } 17%,30% { transform: translate(0px,-6px) } 36%,48% { transform: translate(0px,6px) } 51%,55% { transform: translate(-7px,0px) } 58%,62% { transform: translate(7px,0px) } 65%,68% { transform: translate(0px,6px) } 71%,100% { transform: translate(-7px,0px) } }
 .huh { animation: huh 16s ease-out infinite; }
-@keyframes huh { 0%,14% { opacity: 0; transform: translateY(8px) } 17%,35% { opacity: 1; transform: none } 38%,64% { opacity: 0 } 67%,85% { opacity: 1; transform: none } 88%,100% { opacity: 0; transform: translateY(8px) } }
+@keyframes huh { 0%,49% { opacity: 0; transform: translateY(8px) } 52%,68% { opacity: 1; transform: none } 71%,100% { opacity: 0; transform: translateY(8px) } }
   25% { transform: translate(-40px,-214px) } 52%,60% { transform: translate(-830px,-214px) }
   84% { transform: translate(-40px,-214px) } 91% { transform: translate(0,0) } 97%,100% { transform: translate(0,190px) } }
 .waddle { transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }
@@ -375,13 +375,13 @@ def hero_m():
 .tw {{ animation: tw 6s ease-in-out infinite; }}
 @keyframes tw {{ 0%,100% {{ opacity: 1 }} 45% {{ opacity: .2 }} 60% {{ opacity: 1 }} }}
 .trip {{ animation: trip 15s ease-in-out infinite; }}
-@keyframes trip {{ 0% {{ transform: translate(130px,0px) }} 11% {{ transform: translate(-120px,0px) }} 39% {{ transform: translate(-120px,0px) }} 49.9% {{ transform: translate(130px,0px) }} 50% {{ transform: translate(-470px,-12px) }} 61% {{ transform: translate(-260px,-12px) }} 89% {{ transform: translate(-260px,-12px) }} 100% {{ transform: translate(-470px,-12px) }} }}
+@keyframes trip {{ 0% {{ transform: translate(130px,0px); opacity: 1 }} 15%,20% {{ transform: translate(-120px,0px); opacity: 1 }} 27% {{ transform: translate(-120px,-45px); opacity: 1 }} 30%,35% {{ transform: translate(-120px,-45px); opacity: 0 }} 35.1% {{ transform: translate(-210px,-48px); opacity: 0 }} 38% {{ transform: translate(-210px,-48px); opacity: 1 }} 44% {{ transform: translate(-210px,0px); opacity: 1 }} 46% {{ transform: translate(-210px,-10px); opacity: 1 }} 48%,70% {{ transform: translate(-210px,0px); opacity: 1 }} 85%,100% {{ transform: translate(-470px,0px); opacity: 1 }} }}
 .snoop {{ transform-box: fill-box; transform-origin: 50% 100%; animation: tilt 15s ease-in-out infinite; }}
-@keyframes tilt {{ 0%,13% {{ transform: rotate(0deg) }} 17%,22% {{ transform: rotate(-11deg) }} 26%,31% {{ transform: rotate(9deg) }} 35%,50% {{ transform: rotate(0deg) }} 63% {{ transform: rotate(0deg) }} 67%,72% {{ transform: rotate(11deg) }} 76%,81% {{ transform: rotate(-9deg) }} 85%,100% {{ transform: rotate(0deg) }} }}
+@keyframes tilt {{ 0%,50% {{ transform: rotate(0deg) }} 53%,56% {{ transform: rotate(-11deg) }} 60%,63% {{ transform: rotate(9deg) }} 67%,100% {{ transform: rotate(0deg) }} }}
 .pupils {{ animation: look 15s ease-in-out infinite; }}
-@keyframes look {{ 0%,15% {{ transform: translate(-7px,0px) }} 18%,22% {{ transform: translate(7px,0px) }} 26%,34% {{ transform: translate(0px,6px) }} 38%,49.9% {{ transform: translate(7px,0px) }} 50%,65% {{ transform: translate(7px,0px) }} 68%,72% {{ transform: translate(-7px,0px) }} 76%,84% {{ transform: translate(0px,6px) }} 88%,100% {{ transform: translate(-7px,0px) }} }}
+@keyframes look {{ 0%,14% {{ transform: translate(-7px,0px) }} 17%,30% {{ transform: translate(0px,-6px) }} 36%,48% {{ transform: translate(0px,6px) }} 51%,55% {{ transform: translate(-7px,0px) }} 58%,62% {{ transform: translate(7px,0px) }} 65%,68% {{ transform: translate(0px,6px) }} 71%,100% {{ transform: translate(-7px,0px) }} }}
 .huh {{ animation: huh 15s ease-out infinite; }}
-@keyframes huh {{ 0%,14% {{ opacity: 0; transform: translateY(8px) }} 17%,35% {{ opacity: 1; transform: none }} 38%,64% {{ opacity: 0 }} 67%,85% {{ opacity: 1; transform: none }} 88%,100% {{ opacity: 0; transform: translateY(8px) }} }}
+@keyframes huh {{ 0%,49% {{ opacity: 0; transform: translateY(8px) }} 52%,68% {{ opacity: 1; transform: none }} 71%,100% {{ opacity: 0; transform: translateY(8px) }} }}
   25% {{ transform: translate(-6px,-178px) }} 52%,60% {{ transform: translate(-318px,-178px) }}
   84% {{ transform: translate(-6px,-178px) }} 91% {{ transform: translate(0,0) }} 97%,100% {{ transform: translate(0,170px) }} }}
 .waddle {{ transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }}
