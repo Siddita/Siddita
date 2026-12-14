@@ -3,7 +3,7 @@
   <source media="(min-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
   <source media="(min-width: 700px)" srcset="assets/hero-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-m-dark.svg" />
-  <img src="assets/hero-m-light.svg" width="100%" alt="Siddita Varma: Business Analysis | Software Analyst &amp; Developer | SQL, Python &amp; AI Automation | Event Host &amp; Judge | Tech Creator with 400K+ Views across YouTube and Instagram. An owl in glasses peeks out of a twinkling contribution grid." />
+  <img src="assets/hero-m-light.svg" width="100%" alt="Siddita Varma: Business Analyst | Software Analyst &amp; Developer | SQL, Python &amp; AI Automation | Event Host &amp; Judge | Founder, Siddita Labs: digital products to help students learn AI for free | Tech creator with 400K+ views. An owl in glasses peeks out of a twinkling contribution grid." />
 </picture>
 </p>
 
@@ -56,4 +56,15 @@
 </a>
 </p>
 
-<p align="center"><a href="https://siddita-labs.netlify.app/"><b>Portfolio</b></a> · <a href="https://www.linkedin.com/in/sidditavarma/">LinkedIn</a> · <a href="https://www.youtube.com/@thesidditavarma">YouTube</a> · <a href="https://www.instagram.com/thesidditavarma/">Instagram</a> · <a href="https://github.com/Siddita?tab=repositories">All repositories</a></p>
+<p align="center">
+<a href="https://siddita-labs.netlify.app/">
+<picture>
+  <source media="(min-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/labs-dark.svg" />
+  <source media="(min-width: 700px)" srcset="assets/labs-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/labs-m-dark.svg" />
+  <img src="assets/labs-m-light.svg" width="100%" alt="Siddita Labs: my website, where I talk about AI and share free resources. Digital products to help students learn AI for free. Visit Siddita Labs." />
+</picture>
+</a>
+</p>
+
+<p align="center"><a href="https://siddita-labs.netlify.app/"><b>Siddita Labs</b></a> · <a href="https://www.linkedin.com/in/sidditavarma/">LinkedIn</a> · <a href="https://www.youtube.com/@thesidditavarma">YouTube</a> · <a href="https://www.instagram.com/thesidditavarma/">Instagram</a> · <a href="https://github.com/Siddita?tab=repositories">All repositories</a></p>

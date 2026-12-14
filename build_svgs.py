@@ -86,7 +86,7 @@ def pills(t, x, y, names):
 
 # 1. Hero ---------------------------------------------------------------
 def hero():
-    H, gy, cell, gap = 470, 290, 22, 3
+    H, gy, cell, gap = 500, 318, 22, 3
     css = """
 .tw { animation: tw 6s ease-in-out infinite; }
 @keyframes tw { 0%,100% { opacity: 1 } 45% { opacity: .2 } 60% { opacity: 1 } }
@@ -116,9 +116,10 @@ def hero():
 </defs>
 <g><g class="in">
 <text x="{PAD}" y="76" font-size="22" fill="{t['muted']}">Hi, I'm Siddita Varma</text>
-<text x="{PAD}" y="132" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("Business Analysis | Software Analyst & Developer")}</text>
-<text x="{PAD}" y="184" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("SQL, Python & AI Automation | Event Host & Judge")}</text>
-<text x="{PAD}" y="236" font-size="36" font-family="{SERIF}" font-style="italic" fill="{t['accent']}">Tech Creator with 400K+ Views across YouTube and Instagram</text>
+<text x="{PAD}" y="130" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("Business Analyst | Software Analyst & Developer")}</text>
+<text x="{PAD}" y="180" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("SQL, Python & AI Automation | Event Host & Judge")}</text>
+<text x="{PAD}" y="232" font-size="36" font-family="{SERIF}" font-style="italic" fill="{t['accent']}">Founder, Siddita Labs</text>
+<text x="{PAD}" y="272" font-size="22" fill="{t['muted']}">Digital products to help students learn AI for free · Tech creator with 400K+ views</text>
 </g>
 </g>{''.join(cells)}<g class="trip"><g class="waddle">{owl(1000, gy + 50, 0.72, t['owl'])}</g></g>"""
     panel("hero", H, inner, css)
@@ -318,10 +319,35 @@ def connect():
                 f'<circle cx="{PAD+56}" cy="200" r="56" fill="{t["accent"]}"/>'
                 f'<text x="{PAD+56}" y="215" text-anchor="middle" font-size="40" font-weight="700" fill="{t["on_accent"]}">SV</text>'
                 f'<text x="{PAD+140}" y="192" font-size="34" font-family="{SERIF}" fill="{t["ink"]}">Siddita Varma</text>'
-                f'<text x="{PAD+140}" y="228" font-size="21" fill="{t["muted"]}">Business Analysis | Software Analyst &amp; Developer</text>'
+                f'<text x="{PAD+140}" y="228" font-size="21" fill="{t["muted"]}">Business Analyst | Software Analyst &amp; Developer</text>'
                 f'<g class="pulse"><rect x="{W-PAD-310}" y="171" width="310" height="58" rx="29" fill="{t["linkedin"]}"/>'
                 f'<text x="{W-PAD-155}" y="208" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Connect on LinkedIn →</text></g>')
     panel("connect", H, inner, css)
+
+
+# 7. Siddita Labs -------------------------------------------------------
+LABS_TAGS = ["AI, explained simply", "Free resources", "Built for students"]
+LABS_CSS = """.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.04) } }
+.spark { transform-box: fill-box; transform-origin: center; animation: spark 3s ease-in-out infinite both; }
+@keyframes spark { 0%,100% { transform: scale(.4) rotate(0); opacity: .3 } 50% { transform: scale(1) rotate(45deg); opacity: 1 } }"""
+
+
+def sparkle(x, y, r, col, delay):
+    d = f"M{x} {y-r} Q{x} {y} {x+r} {y} Q{x} {y} {x} {y+r} Q{x} {y} {x-r} {y} Q{x} {y} {x} {y-r} Z"
+    return f'<path class="spark" style="animation-delay:{delay}s" d="{d}" fill="{col}"/>'
+
+
+def labs():
+    H = 300
+    def inner(t):
+        return (header(t, "Siddita Labs", "My website, where I talk about AI and share free resources") +
+                sparkle(PAD + 236, 46, 12, t["accent"], 0) + sparkle(PAD + 262, 68, 7, t["accent"], 1) +
+                f'<text x="{PAD}" y="162" font-size="26" font-family="{SERIF}" fill="{t["ink"]}">Digital products to help students learn AI for free.</text>'
+                + pills(t, PAD, 194, LABS_TAGS) +
+                f'<g class="pulse"><rect x="{W-PAD-300}" y="176" width="300" height="58" rx="29" fill="{t["accent"]}"/>'
+                f'<text x="{W-PAD-150}" y="213" text-anchor="middle" font-size="22" font-weight="700" fill="{t["on_accent"]}">Visit Siddita Labs →</text></g>')
+    panel("labs", H, inner, LABS_CSS)
 
 
 # Phone layouts ---------------------------------------------------------
@@ -339,7 +365,7 @@ def mheader(t, title, sub):
 
 
 def hero_m():
-    H, gy, cell, gap, s = 530, 362, 22, 3, 0.7
+    H, gy, cell, gap, s = 560, 388, 22, 3, 0.7
     ox = 362
     css = f"""
 .tw {{ animation: tw 6s ease-in-out infinite; }}
@@ -353,9 +379,10 @@ def hero_m():
 .lids {{ transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: blink 3.5s infinite; }}
 @keyframes blink {{ 0%,90%,100% {{ transform: scaleY(0) }} 94% {{ transform: scaleY(1) }} }}
 """
-    lines = [("Business Analysis", "ink", ""), ("Software Analyst & Developer", "ink", ""),
+    lines = [("Business Analyst", "ink", ""), ("Software Analyst & Developer", "ink", ""),
              ("SQL, Python & AI Automation", "ink", ""), ("Event Host & Judge", "ink", ""),
-             ("Tech Creator with 400K+ Views", "accent", "italic"), ("across YouTube and Instagram", "accent", "italic")]
+             ("Founder, Siddita Labs", "accent", "italic")]
+    sub = ["Digital products to help students", "learn AI for free · 400K+ views"]
     def inner(t):
         random.seed(7)
         cells = []
@@ -369,6 +396,7 @@ def hero_m():
         cx, cy = ox + 80 * s, gy + 4 + 92 * s
         text = "".join(f'<text x="{MP}" y="{110+i*40+(10 if i >= 4 else 0)}" font-size="29" font-family="{SERIF}" font-style="{st or "normal"}" fill="{t[col]}">{esc(l)}</text>'
                        for i, (l, col, st) in enumerate(lines))
+        text += "".join(f'<text x="{MP}" y="{318+j*28}" font-size="20" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(sub))
         return f"""<defs><radialGradient id="soft"><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 </defs>
 <g><g class="in"><text x="{MP}" y="62" font-size="21" fill="{t['muted']}">Hi, I'm Siddita Varma</text>{text}</g></g>
@@ -489,16 +517,37 @@ def connect_m():
                 f'<circle cx="{MP+44}" cy="190" r="44" fill="{t["accent"]}"/>'
                 f'<text x="{MP+44}" y="202" text-anchor="middle" font-size="32" font-weight="700" fill="{t["on_accent"]}">SV</text>'
                 f'<text x="{MP+106}" y="176" font-size="28" font-family="{SERIF}" fill="{t["ink"]}">Siddita Varma</text>'
-                f'<text x="{MP+106}" y="206" font-size="20" fill="{t["muted"]}">Business Analysis</text>'
+                f'<text x="{MP+106}" y="206" font-size="20" fill="{t["muted"]}">Business Analyst</text>'
                 f'<text x="{MP+106}" y="232" font-size="20" fill="{t["muted"]}">Software Analyst &amp; Developer</text>'
                 f'<g class="pulse"><rect x="{MP}" y="270" width="{MW-2*MP}" height="64" rx="32" fill="{t["linkedin"]}"/>'
                 f'<text x="{MW/2}" y="311" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Connect on LinkedIn →</text></g>')
     panel("connect-m", H, inner, css, MW)
 
 
+def labs_m():
+    H = 430
+    def inner(t):
+        x, y, out = MP, 222, []
+        for n in LABS_TAGS:            # tags wrap onto a second row
+            w = len(n) * 10 + 30
+            if x + w > MW - MP:
+                x, y = MP, y + 44
+            out.append(f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="17" fill="none" stroke="{t["muted"]}"/>'
+                       f'<text x="{x+w/2}" y="{y+23}" text-anchor="middle" font-size="17" fill="{t["ink"]}">{esc(n)}</text>')
+            x += w + 10
+        return (mheader(t, "Siddita Labs", "I talk about AI and share free resources") +
+                sparkle(MP + 236, 46, 12, t["accent"], 0) + sparkle(MP + 262, 68, 7, t["accent"], 1) +
+                f'<text x="{MP}" y="160" font-size="24" font-family="{SERIF}" fill="{t["ink"]}">Digital products to help</text>'
+                f'<text x="{MP}" y="194" font-size="24" font-family="{SERIF}" fill="{t["ink"]}">students learn AI for free.</text>'
+                + "".join(out) +
+                f'<g class="pulse"><rect x="{MP}" y="{H-104}" width="{MW-2*MP}" height="64" rx="32" fill="{t["accent"]}"/>'
+                f'<text x="{MW/2}" y="{H-63}" text-anchor="middle" font-size="24" font-weight="700" fill="{t["on_accent"]}">Visit Siddita Labs →</text></g>')
+    panel("labs-m", H, inner, LABS_CSS, MW)
+
+
 if __name__ == "__main__":
     for old in os.listdir(OUT):
         if old.endswith(".svg"):
             os.remove(os.path.join(OUT, old))
-    hero(); impact(); quote(); projects(); experience(); connect()
-    hero_m(); impact_m(); quote_m(); projects_m(); experience_m(); connect_m()
+    hero(); impact(); quote(); projects(); experience(); connect(); labs()
+    hero_m(); impact_m(); quote_m(); projects_m(); experience_m(); connect_m(); labs_m()

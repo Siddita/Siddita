@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="430" viewBox="0 0 480 430" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<style>
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+.in { animation: in .9s ease-out both; }
+@keyframes in { from { opacity: 0 } to { opacity: 1 } }
+.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.04) } }
+.spark { transform-box: fill-box; transform-origin: center; animation: spark 3s ease-in-out infinite both; }
+@keyframes spark { 0%,100% { transform: scale(.4) rotate(0); opacity: .3 } 50% { transform: scale(1) rotate(45deg); opacity: 1 } }</style>
+<defs><clipPath id="clip"><rect width="480" height="430" rx="18"/></clipPath></defs>
+<g clip-path="url(#clip)"><rect width="480" height="430" fill="#1E1C19"/><circle cx="30" cy="58" r="6" fill="#93A9F2"/><text x="48" y="68" font-size="32" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Siddita Labs</text><text x="24" y="104" font-size="20" fill="#B3AA9E">I talk about AI and share free resources</text><path class="spark" style="animation-delay:0s" d="M260 34 Q260 46 272 46 Q260 46 260 58 Q260 46 248 46 Q260 46 260 34 Z" fill="#93A9F2"/><path class="spark" style="animation-delay:1s" d="M286 61 Q286 68 293 68 Q286 68 286 75 Q286 68 279 68 Q286 68 286 61 Z" fill="#93A9F2"/><text x="24" y="160" font-size="24" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Digital products to help</text><text x="24" y="194" font-size="24" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">students learn AI for free.</text><rect x="24" y="222" width="230" height="34" rx="17" fill="none" stroke="#B3AA9E"/><text x="139.0" y="245" text-anchor="middle" font-size="17" fill="#EFEAE3">AI, explained simply</text><rect x="264" y="222" width="170" height="34" rx="17" fill="none" stroke="#B3AA9E"/><text x="349.0" y="245" text-anchor="middle" font-size="17" fill="#EFEAE3">Free resources</text><rect x="24" y="266" width="210" height="34" rx="17" fill="none" stroke="#B3AA9E"/><text x="129.0" y="289" text-anchor="middle" font-size="17" fill="#EFEAE3">Built for students</text><g class="pulse"><rect x="24" y="326" width="432" height="64" rx="32" fill="#93A9F2"/><text x="240.0" y="367" text-anchor="middle" font-size="24" font-weight="700" fill="#14130F">Visit Siddita Labs →</text></g></g>
+<rect x=".5" y=".5" width="479" height="429" rx="18" fill="none" stroke="#3A3631"/>
+</svg>
