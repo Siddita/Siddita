@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="366" viewBox="0 0 480 366" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
 <style>
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 .in { animation: in .9s ease-out both; }
 @keyframes in { from { opacity: 0 } to { opacity: 1 } }
 .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.03) } }</style>
-<defs><clipPath id="clip"><rect width="600" height="400" rx="18"/></clipPath></defs>
-<g clip-path="url(#clip)"><rect width="600" height="400" fill="#1E1C19"/><circle cx="38" cy="58" r="6" fill="#93A9F2"/><text x="56" y="68" font-size="32" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Let's connect</text><text x="32" y="104" font-size="22" fill="#B3AA9E">Open to Business Analyst roles in Bengaluru</text><circle cx="82" cy="196" r="50" fill="#93A9F2"/><text x="82" y="210" text-anchor="middle" font-size="36" font-weight="700" fill="#14130F">SV</text><text x="154" y="180" font-size="32" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Siddita Varma</text><text x="154" y="214" font-size="21" fill="#B3AA9E">Business Analysis</text><text x="154" y="242" font-size="21" fill="#B3AA9E">Software Analyst &amp; Developer</text><g class="pulse"><rect x="32" y="290" width="536" height="68" rx="34" fill="#2F81F7"/><text x="300.0" y="333" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Connect on LinkedIn →</text></g></g>
-<rect x=".5" y=".5" width="599" height="399" rx="18" fill="none" stroke="#3A3631"/>
+<defs><clipPath id="clip"><rect width="480" height="366" rx="18"/></clipPath></defs>
+<g clip-path="url(#clip)"><rect width="480" height="366" fill="#1E1C19"/><circle cx="30" cy="58" r="6" fill="#93A9F2"/><text x="48" y="68" font-size="32" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Let's connect</text><text x="24" y="104" font-size="20" fill="#B3AA9E">Open to Business Analyst roles in Bengaluru</text><circle cx="68" cy="190" r="44" fill="#93A9F2"/><text x="68" y="202" text-anchor="middle" font-size="32" font-weight="700" fill="#14130F">SV</text><text x="130" y="176" font-size="28" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Siddita Varma</text><text x="130" y="206" font-size="20" fill="#B3AA9E">Business Analysis</text><text x="130" y="232" font-size="20" fill="#B3AA9E">Software Analyst &amp; Developer</text><g class="pulse"><rect x="24" y="270" width="432" height="64" rx="32" fill="#2F81F7"/><text x="240.0" y="311" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Connect on LinkedIn →</text></g></g>
+<rect x=".5" y=".5" width="479" height="365" rx="18" fill="none" stroke="#3A3631"/>
 </svg>

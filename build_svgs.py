@@ -92,7 +92,8 @@ def hero():
 @keyframes tw { 0%,100% { opacity: 1 } 45% { opacity: .2 } 60% { opacity: 1 } }
 .trip { animation: trip 16s ease-in-out infinite; }
 @keyframes trip {
-  0%,5% { transform: translate(0,190px) } 12%,18% { transform: translate(0,0) }
+  0%,5% { transform: translate(0,190px) } 12%,16% { transform: translate(0,0) }
+  46%,54% { transform: translate(-830px,0) } 84%,88% { transform: translate(0,0) } 95%,100% { transform: translate(0,190px) } }
   25% { transform: translate(-40px,-214px) } 52%,60% { transform: translate(-830px,-214px) }
   84% { transform: translate(-40px,-214px) } 91% { transform: translate(0,0) } 97%,100% { transform: translate(0,190px) } }
 .waddle { transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }
@@ -114,9 +115,8 @@ def hero():
                     cells.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{random.choice(t["greys"])}"/>')
         cx, cy = 900 + 80, gy + 6 + 92
         return f"""<defs><radialGradient id="soft"><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-<mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect width="{W}" height="{H}" fill="#fff"/>
-<circle class="trip" cx="{cx}" cy="{cy}" r="118" fill="url(#soft)"/></mask></defs>
-<g mask="url(#hole)"><g class="in">
+</defs>
+<g><g class="in">
 <text x="{PAD}" y="76" font-size="22" fill="{t['muted']}">Hi, I'm Siddita Varma</text>
 <text x="{PAD}" y="132" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("Business Analysis | Software Analyst & Developer")}</text>
 <text x="{PAD}" y="184" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("SQL, Python & AI Automation | Event Host & Judge")}</text>
@@ -327,26 +327,31 @@ def connect():
 
 
 # Phone layouts ---------------------------------------------------------
-# A phone shows the README about 340-400px wide. These are 600 wide with larger
-# type, so body text lands at about 13px or more. README picks them by screen width.
-MW, MP = 600, 32
+# On a phone GitHub draws the README about 280-300px wide (inside its bordered box).
+# These are 480 wide, so 20px type lands near 12-13px and headings near 17-18px.
+# README picks them with <source media="(min-width: 700px)"> for desktop, phone otherwise.
+import textwrap
+MW, MP = 480, 24
+PHONE_STEPS = [["Stakeholder interviews", "and workshops"], ["As-is and to-be", "process maps"],
+               ["User stories and", "acceptance criteria"], ["SQL, KPIs, UAT", "and adoption"]]
 
 
 def mheader(t, title, sub):
-    return header(t, title, sub, pad=MP, sub_size=22)
+    return header(t, title, sub, pad=MP, sub_size=20)
 
 
 def hero_m():
-    H, gy, cell, gap, s = 590, 410, 22, 3, 0.75
-    ox = 430
+    H, gy, cell, gap, s = 530, 362, 22, 3, 0.7
+    ox = 350
     css = f"""
 .tw {{ animation: tw 6s ease-in-out infinite; }}
 @keyframes tw {{ 0%,100% {{ opacity: 1 }} 45% {{ opacity: .2 }} 60% {{ opacity: 1 }} }}
 .trip {{ animation: trip 16s ease-in-out infinite; }}
 @keyframes trip {{
-  0%,5% {{ transform: translate(0,180px) }} 12%,18% {{ transform: translate(0,0) }}
-  25% {{ transform: translate(-10px,-190px) }} 52%,60% {{ transform: translate(-380px,-190px) }}
-  84% {{ transform: translate(-10px,-190px) }} 91% {{ transform: translate(0,0) }} 97%,100% {{ transform: translate(0,180px) }} }}
+  0%,5% {{ transform: translate(0,170px) }} 12%,16% {{ transform: translate(0,0) }}
+  46%,54% {{ transform: translate(-318px,0) }} 84%,88% {{ transform: translate(0,0) }} 95%,100% {{ transform: translate(0,170px) }} }}
+  25% {{ transform: translate(-6px,-178px) }} 52%,60% {{ transform: translate(-318px,-178px) }}
+  84% {{ transform: translate(-6px,-178px) }} 91% {{ transform: translate(0,0) }} 97%,100% {{ transform: translate(0,170px) }} }}
 .waddle {{ transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }}
 @keyframes waddle {{ from {{ transform: rotate(-5deg) }} to {{ transform: rotate(5deg) }} }}
 .lids {{ transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: blink 3.5s infinite; }}
@@ -358,7 +363,7 @@ def hero_m():
     def inner(t):
         random.seed(7)
         cells = []
-        for c in range(24):
+        for c in range(20):
             for r in range(7):
                 x, y, roll = c * (cell + gap) + 2, gy + r * (cell + gap), random.random()
                 if roll < 0.15:
@@ -366,128 +371,132 @@ def hero_m():
                 elif roll < 0.6:
                     cells.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{random.choice(t["greys"])}"/>')
         cx, cy = ox + 80 * s, gy + 4 + 92 * s
-        text = "".join(f'<text x="{MP}" y="{122+i*46+(12 if i >= 4 else 0)}" font-size="34" font-family="{SERIF}" font-style="{st or "normal"}" fill="{t[col]}">{esc(l)}</text>'
+        text = "".join(f'<text x="{MP}" y="{110+i*40+(10 if i >= 4 else 0)}" font-size="29" font-family="{SERIF}" font-style="{st or "normal"}" fill="{t[col]}">{esc(l)}</text>'
                        for i, (l, col, st) in enumerate(lines))
         return f"""<defs><radialGradient id="soft"><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-<mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="{MW}" height="{H}"><rect width="{MW}" height="{H}" fill="#fff"/>
-<circle class="trip" cx="{cx}" cy="{cy}" r="92" fill="url(#soft)"/></mask></defs>
-<g mask="url(#hole)"><g class="in"><text x="{MP}" y="70" font-size="24" fill="{t['muted']}">Hi, I'm Siddita Varma</text>{text}</g></g>
+</defs>
+<g><g class="in"><text x="{MP}" y="62" font-size="21" fill="{t['muted']}">Hi, I'm Siddita Varma</text>{text}</g></g>
 {''.join(cells)}<g class="trip"><g class="waddle">{owl(ox, gy + 4, s, t['owl'])}</g></g>"""
     panel("hero-m", H, inner, css, MW)
 
 
 def impact_m():
-    H, cw, g = 320, 300, 20
+    H, cw, g = 300, 280, 16
     span = len(STATS) * (cw + g)
     css = f""".slide {{ animation: slide 30s linear infinite; }}
 @keyframes slide {{ from {{ transform: translateX({MP}px) }} to {{ transform: translateX({MP - span}px) }} }}"""
     def inner(t):
         cards = "".join(
-            f'<g transform="translate({i*(cw+g)} 132)"><rect width="{cw}" height="160" rx="14" fill="{t["tile"]}" stroke="{t["line"]}"/>'
-            f'<text x="22" y="62" font-size="42" font-weight="700" fill="{t["accent"]}">{esc(a)}</text>'
-            f'<text x="22" y="102" font-size="24" fill="{t["ink"]}">{esc(b)}</text>'
-            f'<text x="22" y="134" font-size="22" fill="{t["muted"]}">{esc(c)}</text></g>'
+            f'<g transform="translate({i*(cw+g)} 126)"><rect width="{cw}" height="150" rx="14" fill="{t["tile"]}" stroke="{t["line"]}"/>'
+            f'<text x="20" y="56" font-size="38" font-weight="700" fill="{t["accent"]}">{esc(a)}</text>'
+            f'<text x="20" y="94" font-size="22" fill="{t["ink"]}">{esc(b)}</text>'
+            f'<text x="20" y="124" font-size="20" fill="{t["muted"]}">{esc(c)}</text></g>'
             for i, (a, b, c) in enumerate(STATS + STATS))
-        return mheader(t, "Impact", "Numbers from my work so far") + f'<g class="slide">{cards}</g>' + edge_fades(t, 122, 180, MW)
+        return mheader(t, "Impact", "Numbers from my work so far") + f'<g class="slide">{cards}</g>' + edge_fades(t, 116, 170, MW)
     panel("impact-m", H, inner, css, MW)
 
 
 def quote_m():
     lines = ["I find what's actually broken", "in a process, and turn it into", "requirements people can act on."]
-    rh = 104
-    H = 130 + 170 + 24 + len(STEPS) * rh + 16
+    rh, y0 = 116, 312
+    H = y0 + len(STEPS) * rh + 6
     def inner(t):
-        q, n = quote_lines(t, lines, MP + 24, 180, 42, 30)
+        q, n = quote_lines(t, lines, MP + 20, 174, 36, 26)
         out = [mheader(t, "How I work", "From first conversation to measured result"),
-               f'<rect x="{MP}" y="130" width="{MW-2*MP}" height="170" rx="14" fill="{t["tint"]}"/>', q]
-        y0 = 330
-        out.append(f'<path class="flow" d="M{MP+30} {y0+30} V{y0+(len(STEPS)-1)*rh+30}" stroke="{t["accent"]}" stroke-width="3"/>')
-        for i, (title, _, line) in enumerate(STEPS):
+               f'<rect x="{MP}" y="130" width="{MW-2*MP}" height="152" rx="14" fill="{t["tint"]}"/>', q]
+        out.append(f'<path class="flow" d="M{MP+26} {y0+26} V{y0+(len(STEPS)-1)*rh+26}" stroke="{t["accent"]}" stroke-width="3"/>')
+        for i, ((title, _, _), desc) in enumerate(zip(STEPS, PHONE_STEPS)):
             y, d = y0 + i * rh, 0.9 + i * 0.35
             sd = f'style="animation-delay:{1.5+i*2:.2f}s"'
-            out.append(f'<rect class="hi" {sd} x="{MP+64}" y="{y-6}" width="{MW-2*MP-64}" height="86" rx="14" fill="{t["tint"]}" stroke="{t["accent"]}" stroke-width="2"/>')
+            out.append(f'<rect class="hi" {sd} x="{MP+60}" y="{y-8}" width="{MW-2*MP-60}" height="104" rx="14" fill="{t["tint"]}" stroke="{t["accent"]}" stroke-width="2"/>')
             out.append(f'<g class="step" style="animation-delay:{d:.2f}s">'
-                       f'<g class="ring" {sd}><circle cx="{MP+30}" cy="{y+30}" r="24" fill="{t["accent"]}"/></g>'
-                       f'<text x="{MP+30}" y="{y+39}" text-anchor="middle" font-size="24" font-weight="700" fill="{t["on_accent"]}">{i+1}</text>'
-                       f'<text x="{MP+80}" y="{y+30}" font-size="30" font-family="{SERIF}" fill="{t["ink"]}">{title}</text>'
-                       f'<text x="{MP+80}" y="{y+64}" font-size="22" fill="{t["muted"]}">{esc(line)}</text></g>')
+                       f'<g class="ring" {sd}><circle cx="{MP+26}" cy="{y+26}" r="22" fill="{t["accent"]}"/></g>'
+                       f'<text x="{MP+26}" y="{y+34}" text-anchor="middle" font-size="22" font-weight="700" fill="{t["on_accent"]}">{i+1}</text>'
+                       f'<text x="{MP+76}" y="{y+26}" font-size="27" font-family="{SERIF}" fill="{t["ink"]}">{title}</text>'
+                       + "".join(f'<text x="{MP+76}" y="{y+58+j*27}" font-size="21" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(desc))
+                       + '</g>')
         return "".join(out)
     panel("quote-m", H, inner, work_css(sum(len(l.split()) for l in lines)), MW)
 
 
 def projects_m():
-    g, cw, ch = 20, MW - 2 * MP, 236
-    H = 130 + 4 * ch + 3 * g + MP
+    g, cw = 16, MW - 2 * MP
+    cards = [(title, tag, textwrap.wrap(" ".join(desc), 34), stack) for title, tag, desc, stack in PROJECTS]
+    heights = [110 + len(d) * 28 + 40 for _, _, d, _ in cards]
+    H = 126 + sum(heights) + g * (len(cards) - 1) + MP
     def inner(t):
-        out = []
-        for i, (title, tag, desc, stack) in enumerate(PROJECTS):
-            y = 130 + i * (ch + g)
-            tw = 26 + len(tag) * 11
+        out, y = [], 126
+        for i, ((title, tag, desc, stack), ch) in enumerate(zip(cards, heights)):
+            tw = 24 + len(tag) * 10
             out.append(f"""<g class="in" style="animation-delay:{i*0.15:.2f}s" transform="translate({MP} {y})">
 <rect width="{cw}" height="{ch}" rx="14" fill="{t['tile']}" stroke="{t['line']}"/>
-<text x="24" y="48" font-size="28" font-family="{SERIF}" fill="{t['ink']}">{esc(title)}</text>
-<rect x="24" y="64" width="{tw}" height="32" rx="16" fill="{t['tint']}"/>
-<text x="{24+tw/2}" y="87" text-anchor="middle" font-size="19" font-weight="600" fill="{t['accent']}">{esc(tag)}</text>
-{''.join(f'<text x="24" y="{130+j*30}" font-size="22" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(desc))}
-<text x="24" y="{ch-16}" font-size="21" font-weight="600" fill="{t['ink']}">{esc(stack)}</text></g>""")
+<text x="20" y="44" font-size="25" font-family="{SERIF}" fill="{t['ink']}">{esc(title)}</text>
+<rect x="20" y="60" width="{tw}" height="30" rx="15" fill="{t['tint']}"/>
+<text x="{20+tw/2}" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="{t['accent']}">{esc(tag)}</text>
+{''.join(f'<text x="20" y="{124+j*28}" font-size="21" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(desc))}
+<text x="20" y="{ch-18}" font-size="20" font-weight="600" fill="{t['ink']}">{esc(stack)}</text></g>""")
+            y += ch + g
         return mheader(t, "Selected work", "Tap to open my full portfolio →") + "".join(out)
     panel("projects-m", H, inner, "", MW)
 
 
 def experience_m():
     # The same journey, turned vertical: scribble at the top, stops going down, flower last.
-    ys = [300, 460, 620]
-    H = 860
-    x0 = MP + 30
-    css = journey_loop_css(710, 3.1)
+    ys = [290, 440, 590]
+    also = ["Also: Secretary, IEEE & Rotaract", "Meta PyTorch OpenEnv finalist",
+            "Inceptrix judge · Riavo Avenue co-founder", "20+ events hosted"]
+    H = 840
+    x0 = MP + 26
+    css = journey_loop_css(690, 3.1)
     def inner(t):
         pts = []
         for k in range(0, 121):
             tt = k / 120 * 3 * 2 * math.pi
-            pts.append((x0 + 14 * math.cos(tt) - 14, 130 + 2.4 * tt - 12 * math.sin(tt)))
+            pts.append((x0 + 13 * math.cos(tt) - 13, 130 + 2.3 * tt - 11 * math.sin(tt)))
         d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
         prev = pts[-1]
         for y in ys:
             my = (prev[1] + y) / 2
-            d += f" C{prev[0]+30:.1f} {my:.1f} {x0-30} {my:.1f} {x0} {y}"
+            d += f" C{prev[0]+26:.1f} {my:.1f} {x0-26} {my:.1f} {x0} {y}"
             prev = (x0, y)
         out = [mheader(t, "Experience", "From messy workflows to working solutions"),
                f'<path class="draw" d="{d}" fill="none" stroke="{t["ink"]}" stroke-width="2.5" stroke-linecap="round"/>',
-               f'<text x="{x0+34}" y="{176}" font-size="20" font-style="italic" font-family="{SERIF}" fill="{t["muted"]}">messy workflow</text>']
+               f'<text x="{x0+30}" y="172" font-size="19" font-style="italic" font-family="{SERIF}" fill="{t["muted"]}">messy workflow</text>']
         n = len(STOPS)
         for k, ((_, _, date, role, org, _, _), y) in enumerate(zip(STOPS, ys)):
             delay = 0.6 + k * 0.6
-            out.append(f'<g class="pop" style="animation-delay:{delay-0.2:.2f}s"><ellipse cx="{x0+22}" cy="{y-70}" rx="12" ry="6" transform="rotate(-35 {x0+22} {y-70})" fill="{t["leaf"]}"/></g>')
+            out.append(f'<g class="pop" style="animation-delay:{delay-0.2:.2f}s"><ellipse cx="{x0+20}" cy="{y-66}" rx="11" ry="5.5" transform="rotate(-35 {x0+20} {y-66})" fill="{t["leaf"]}"/></g>')
             if k == n - 1:
-                petals = "".join(f'<ellipse cx="{x0}" cy="{y-17}" rx="10" ry="18" transform="rotate({a} {x0} {y})" fill="{t["petal"]}" stroke="{t["accent"]}" stroke-width="2"/>' for a in range(0, 360, 60))
+                petals = "".join(f'<ellipse cx="{x0}" cy="{y-16}" rx="9" ry="17" transform="rotate({a} {x0} {y})" fill="{t["petal"]}" stroke="{t["accent"]}" stroke-width="2"/>' for a in range(0, 360, 60))
                 out.append(f'<g class="bloom"><g class="sway">{petals}<circle cx="{x0}" cy="{y}" r="8" fill="{t["accent"]}"/></g></g>')
             else:
-                out.append(f'<g class="pop" style="animation-delay:{delay:.2f}s"><circle cx="{x0}" cy="{y}" r="11" fill="{t["card"]}" stroke="{t["accent"]}" stroke-width="3"/><circle cx="{x0}" cy="{y}" r="4" fill="{t["accent"]}"/></g>')
-            tx = x0 + 52
+                out.append(f'<g class="pop" style="animation-delay:{delay:.2f}s"><circle cx="{x0}" cy="{y}" r="10" fill="{t["card"]}" stroke="{t["accent"]}" stroke-width="3"/><circle cx="{x0}" cy="{y}" r="4" fill="{t["accent"]}"/></g>')
+            tx = x0 + 44
             out.append(f'<g class="lab" style="animation-delay:{delay+0.15:.2f}s">'
-                       f'<text x="{tx}" y="{y-34}" font-size="20" fill="{t["accent"]}">{esc(date)}</text>'
-                       f'<text x="{tx}" y="{y+2}" font-size="27" font-family="{SERIF}" fill="{t["ink"]}">{esc(role)}</text>'
-                       f'<text x="{tx}" y="{y+34}" font-size="22" fill="{t["muted"]}">{esc(org)}</text></g>')
-        out.append(f'<line x1="{MP}" x2="{MW-MP}" y1="{H-150}" y2="{H-150}" stroke="{t["line"]}"/>')
-        for j, l in enumerate(["Also: Secretary, IEEE & Rotaract", "Meta PyTorch OpenEnv finalist · Inceptrix judge", "Riavo Avenue co-founder · 20+ events"]):
-            out.append(f'<text x="{MP}" y="{H-108+j*34}" font-size="21" fill="{t["muted"]}">{esc(l)}</text>')
+                       f'<text x="{tx}" y="{y-32}" font-size="19" fill="{t["accent"]}">{esc(date)}</text>'
+                       f'<text x="{tx}" y="{y+2}" font-size="23" font-family="{SERIF}" fill="{t["ink"]}">{esc(role)}</text>'
+                       f'<text x="{tx}" y="{y+32}" font-size="20" fill="{t["muted"]}">{esc(org)}</text></g>')
+        top = H - 40 - len(also) * 30
+        out.append(f'<line x1="{MP}" x2="{MW-MP}" y1="{top-14}" y2="{top-14}" stroke="{t["line"]}"/>')
+        for j, l in enumerate(also):
+            out.append(f'<text x="{MP}" y="{top+22+j*30}" font-size="20" fill="{t["muted"]}">{esc(l)}</text>')
         return "".join(out)
     panel("experience-m", H, inner, css, MW)
 
 
 def connect_m():
-    H = 400
+    H = 366
     css = """.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.03) } }"""
     def inner(t):
         return (mheader(t, "Let's connect", "Open to Business Analyst roles in Bengaluru") +
-                f'<circle cx="{MP+50}" cy="196" r="50" fill="{t["accent"]}"/>'
-                f'<text x="{MP+50}" y="210" text-anchor="middle" font-size="36" font-weight="700" fill="{t["on_accent"]}">SV</text>'
-                f'<text x="{MP+122}" y="180" font-size="32" font-family="{SERIF}" fill="{t["ink"]}">Siddita Varma</text>'
-                f'<text x="{MP+122}" y="214" font-size="21" fill="{t["muted"]}">Business Analysis</text>'
-                f'<text x="{MP+122}" y="242" font-size="21" fill="{t["muted"]}">Software Analyst &amp; Developer</text>'
-                f'<g class="pulse"><rect x="{MP}" y="290" width="{MW-2*MP}" height="68" rx="34" fill="{t["linkedin"]}"/>'
-                f'<text x="{MW/2}" y="333" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Connect on LinkedIn →</text></g>')
+                f'<circle cx="{MP+44}" cy="190" r="44" fill="{t["accent"]}"/>'
+                f'<text x="{MP+44}" y="202" text-anchor="middle" font-size="32" font-weight="700" fill="{t["on_accent"]}">SV</text>'
+                f'<text x="{MP+106}" y="176" font-size="28" font-family="{SERIF}" fill="{t["ink"]}">Siddita Varma</text>'
+                f'<text x="{MP+106}" y="206" font-size="20" fill="{t["muted"]}">Business Analysis</text>'
+                f'<text x="{MP+106}" y="232" font-size="20" fill="{t["muted"]}">Software Analyst &amp; Developer</text>'
+                f'<g class="pulse"><rect x="{MP}" y="270" width="{MW-2*MP}" height="64" rx="32" fill="{t["linkedin"]}"/>'
+                f'<text x="{MW/2}" y="311" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Connect on LinkedIn →</text></g>')
     panel("connect-m", H, inner, css, MW)
 
 
