@@ -258,16 +258,24 @@ def journey_path():
     return d
 
 
+def journey_loop_css(length, bloom_delay):
+    """Experience plays on a 12 s loop: draw, pop, bloom, hold, then unwind in order."""
+    return f""".draw {{ stroke-dasharray: {length}; stroke-dashoffset: {length}; animation: draw 12s ease-in-out .2s infinite both; }}
+@keyframes draw {{ 0% {{ stroke-dashoffset: {length} }} 26%,74% {{ stroke-dashoffset: 0 }} 86%,100% {{ stroke-dashoffset: {length} }} }}
+.pop {{ transform-box: fill-box; transform-origin: center; animation: pop 12s cubic-bezier(.3,1.6,.5,1) infinite both; }}
+@keyframes pop {{ 0% {{ transform: scale(0) }} 4%,72% {{ transform: scale(1) }} 76%,100% {{ transform: scale(0) }} }}
+.lab {{ animation: lab 12s ease-out infinite both; }}
+@keyframes lab {{ 0% {{ opacity: 0 }} 6%,72% {{ opacity: 1 }} 76%,100% {{ opacity: 0 }} }}
+.bloom {{ transform-box: fill-box; transform-origin: center; animation: bloom 12s cubic-bezier(.3,1.5,.5,1) {bloom_delay}s infinite both; }}
+@keyframes bloom {{ 0% {{ transform: scale(0) rotate(-60deg) }} 8%,52% {{ transform: scale(1) rotate(0) }} 58%,100% {{ transform: scale(0) rotate(-60deg) }} }}
+.sway {{ transform-box: fill-box; transform-origin: center; animation: sway 4s ease-in-out infinite alternate; }}
+@keyframes sway {{ from {{ transform: rotate(-6deg) }} to {{ transform: rotate(6deg) }} }}"""
+
+
 def experience():
     H = 590
     n = len(STOPS)
-    css = """.draw { stroke-dasharray: 1800; stroke-dashoffset: 1800; animation: draw 3.2s ease-in-out .2s forwards; }
-@keyframes draw { to { stroke-dashoffset: 0 } }
-.pop { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.3,1.6,.5,1) both; }
-@keyframes pop { from { transform: scale(0) } to { transform: scale(1) } }
-.bloom { transform-box: fill-box; transform-origin: center; animation: bloom 1s cubic-bezier(.3,1.5,.5,1) 3.3s both, sway 4s ease-in-out 4.3s infinite alternate; }
-@keyframes bloom { from { transform: scale(0) rotate(-60deg) } to { transform: scale(1) rotate(0) } }
-@keyframes sway { from { transform: rotate(-6deg) } to { transform: rotate(6deg) } }"""
+    css = journey_loop_css(1340, 3.3)
     def inner(t):
         out = [header(t, "Experience", "From messy workflows to working solutions, one stop at a time")]
         out.append(f'<path class="draw" d="{journey_path()}" fill="none" stroke="{t["ink"]}" stroke-width="2.5" stroke-linecap="round"/>')
@@ -281,12 +289,12 @@ def experience():
             prev = (x, y)
             if k == n - 1:
                 petals = "".join(f'<ellipse cx="{x}" cy="{y-17}" rx="10" ry="18" transform="rotate({a} {x} {y})" fill="{t["petal"]}" stroke="{t["accent"]}" stroke-width="2"/>' for a in range(0, 360, 60))
-                out.append(f'<g class="bloom">{petals}<circle cx="{x}" cy="{y}" r="8" fill="{t["accent"]}"/></g>')
+                out.append(f'<g class="bloom"><g class="sway">{petals}<circle cx="{x}" cy="{y}" r="8" fill="{t["accent"]}"/></g></g>')
             else:
                 out.append(f'<g class="pop" style="animation-delay:{delay:.2f}s"><circle cx="{x}" cy="{y}" r="10" fill="{t["card"]}" stroke="{t["accent"]}" stroke-width="3"/><circle cx="{x}" cy="{y}" r="4" fill="{t["accent"]}"/></g>')
             tx = x + (16 if anchor == "start" else -24 if k == n - 1 else -16)
             base = y + 44 if side == "below" else y - 84
-            out.append(f'<g class="in" style="animation-delay:{delay+0.15:.2f}s" text-anchor="{anchor}">'
+            out.append(f'<g class="lab" style="animation-delay:{delay+0.15:.2f}s" text-anchor="{anchor}">'
                        f'<text x="{tx}" y="{base}" font-size="17" fill="{t["accent"]}">{esc(date)}</text>'
                        f'<text x="{tx}" y="{base+28}" font-size="23" font-family="{SERIF}" fill="{t["ink"]}">{esc(role)}</text>'
                        f'<text x="{tx}" y="{base+52}" font-size="18" fill="{t["muted"]}">{esc(org)}</text></g>')
@@ -423,13 +431,7 @@ def experience_m():
     ys = [300, 460, 620]
     H = 860
     x0 = MP + 30
-    css = """.draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 3s ease-in-out .2s forwards; }
-@keyframes draw { to { stroke-dashoffset: 0 } }
-.pop { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.3,1.6,.5,1) both; }
-@keyframes pop { from { transform: scale(0) } to { transform: scale(1) } }
-.bloom { transform-box: fill-box; transform-origin: center; animation: bloom 1s cubic-bezier(.3,1.5,.5,1) 3.1s both, sway 4s ease-in-out 4.1s infinite alternate; }
-@keyframes bloom { from { transform: scale(0) rotate(-60deg) } to { transform: scale(1) rotate(0) } }
-@keyframes sway { from { transform: rotate(-6deg) } to { transform: rotate(6deg) } }"""
+    css = journey_loop_css(710, 3.1)
     def inner(t):
         pts = []
         for k in range(0, 121):
@@ -450,11 +452,11 @@ def experience_m():
             out.append(f'<g class="pop" style="animation-delay:{delay-0.2:.2f}s"><ellipse cx="{x0+22}" cy="{y-70}" rx="12" ry="6" transform="rotate(-35 {x0+22} {y-70})" fill="{t["leaf"]}"/></g>')
             if k == n - 1:
                 petals = "".join(f'<ellipse cx="{x0}" cy="{y-17}" rx="10" ry="18" transform="rotate({a} {x0} {y})" fill="{t["petal"]}" stroke="{t["accent"]}" stroke-width="2"/>' for a in range(0, 360, 60))
-                out.append(f'<g class="bloom">{petals}<circle cx="{x0}" cy="{y}" r="8" fill="{t["accent"]}"/></g>')
+                out.append(f'<g class="bloom"><g class="sway">{petals}<circle cx="{x0}" cy="{y}" r="8" fill="{t["accent"]}"/></g></g>')
             else:
                 out.append(f'<g class="pop" style="animation-delay:{delay:.2f}s"><circle cx="{x0}" cy="{y}" r="11" fill="{t["card"]}" stroke="{t["accent"]}" stroke-width="3"/><circle cx="{x0}" cy="{y}" r="4" fill="{t["accent"]}"/></g>')
             tx = x0 + 52
-            out.append(f'<g class="in" style="animation-delay:{delay+0.15:.2f}s">'
+            out.append(f'<g class="lab" style="animation-delay:{delay+0.15:.2f}s">'
                        f'<text x="{tx}" y="{y-34}" font-size="20" fill="{t["accent"]}">{esc(date)}</text>'
                        f'<text x="{tx}" y="{y+2}" font-size="27" font-family="{SERIF}" fill="{t["ink"]}">{esc(role)}</text>'
                        f'<text x="{tx}" y="{y+34}" font-size="22" fill="{t["muted"]}">{esc(org)}</text></g>')
