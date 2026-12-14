@@ -555,26 +555,9 @@ def labs_m():
     panel("labs-m", H, inner, LABS_CSS, MW)
 
 
-def stamp_readme():
-    """Add ?v=<content hash> to every asset in README.md. GitHub caches README images
-    for minutes by URL, so a new hash makes each changed panel show up immediately."""
-    import hashlib, re
-    readme = os.path.join(os.path.dirname(OUT), "README.md")
-    text = open(readme, encoding="utf-8").read()
-    def tag(m):
-        name = m.group(1)
-        digest = hashlib.md5(open(os.path.join(OUT, name), "rb").read()).hexdigest()[:8]
-        return f"assets/{name}?v={digest}"
-    new = re.sub(r"assets/([\w-]+\.svg)(?:\?v=\w+)?", tag, text)
-    if new != text:
-        open(readme, "w", encoding="utf-8").write(new)
-        print("stamped README")
-
-
 if __name__ == "__main__":
     for old in os.listdir(OUT):
         if old.endswith(".svg"):
             os.remove(os.path.join(OUT, old))
     hero(); impact(); quote(); projects(); experience(); connect(); labs()
     hero_m(); impact_m(); quote_m(); projects_m(); experience_m(); connect_m(); labs_m()
-    stamp_readme()
