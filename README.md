@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/Siddita?tab=repositories">
+<a href="https://siddita-labs.netlify.app/">
 <picture>
   <source media="(min-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/projects-dark.svg" />
   <source media="(min-width: 700px)" srcset="assets/projects-light.svg" />
@@ -56,4 +56,4 @@
 </a>
 </p>
 
-<p align="center"><a href="https://www.linkedin.com/in/sidditavarma/">LinkedIn</a> · <a href="https://www.youtube.com/@thesidditavarma">YouTube</a> · <a href="https://www.instagram.com/thesidditavarma/">Instagram</a> · <a href="https://github.com/Siddita?tab=repositories">All repositories</a></p>
+<p align="center"><a href="https://siddita-labs.netlify.app/"><b>Portfolio</b></a> · <a href="https://www.linkedin.com/in/sidditavarma/">LinkedIn</a> · <a href="https://www.youtube.com/@thesidditavarma">YouTube</a> · <a href="https://www.instagram.com/thesidditavarma/">Instagram</a> · <a href="https://github.com/Siddita?tab=repositories">All repositories</a></p>

@@ -5,7 +5,7 @@
 @keyframes in { from { opacity: 0 } to { opacity: 1 } }
 </style>
 <defs><clipPath id="clip"><rect width="600" height="1166" rx="18"/></clipPath></defs>
-<g clip-path="url(#clip)"><rect width="600" height="1166" fill="#1E1C19"/><circle cx="38" cy="58" r="6" fill="#93A9F2"/><text x="56" y="68" font-size="32" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Selected work</text><text x="32" y="104" font-size="22" fill="#B3AA9E">Analysis that shipped, and things I built</text><g class="in" style="animation-delay:0.00s" transform="translate(32 130)">
+<g clip-path="url(#clip)"><rect width="600" height="1166" fill="#1E1C19"/><circle cx="38" cy="58" r="6" fill="#93A9F2"/><text x="56" y="68" font-size="32" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Selected work</text><text x="32" y="104" font-size="22" fill="#B3AA9E">Tap to open my full portfolio →</text><g class="in" style="animation-delay:0.00s" transform="translate(32 130)">
 <rect width="536" height="236" rx="14" fill="#26231F" stroke="#3A3631"/>
 <text x="24" y="48" font-size="28" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Teacher workflow automation</text>
 <rect x="24" y="64" width="158" height="32" rx="16" fill="#2A2824"/>

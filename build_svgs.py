@@ -232,7 +232,7 @@ def projects():
 <text x="{28+tw/2}" y="91" text-anchor="middle" font-size="17" font-weight="600" fill="{t['accent']}">{esc(tag)}</text>
 {''.join(f'<text x="28" y="{138+j*28}" font-size="21" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(desc))}
 <text x="28" y="{ch-20}" font-size="19" font-weight="600" fill="{t['ink']}">{esc(stack)}</text></g>""")
-        return header(t, "Selected work", "Analysis that shipped, and things I built") + "".join(out)
+        return header(t, "Selected work", "Analysis that shipped, and things I built · Click for my full portfolio →") + "".join(out)
     panel("projects", H, inner)
 
 
@@ -414,7 +414,7 @@ def projects_m():
 <text x="{24+tw/2}" y="87" text-anchor="middle" font-size="19" font-weight="600" fill="{t['accent']}">{esc(tag)}</text>
 {''.join(f'<text x="24" y="{130+j*30}" font-size="22" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(desc))}
 <text x="24" y="{ch-16}" font-size="21" font-weight="600" fill="{t['ink']}">{esc(stack)}</text></g>""")
-        return mheader(t, "Selected work", "Analysis that shipped, and things I built") + "".join(out)
+        return mheader(t, "Selected work", "Tap to open my full portfolio →") + "".join(out)
     panel("projects-m", H, inner, "", MW)
 
 
