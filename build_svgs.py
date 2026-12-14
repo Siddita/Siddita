@@ -117,10 +117,10 @@ def hero():
 <mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect width="{W}" height="{H}" fill="#fff"/>
 <circle class="trip" cx="{cx}" cy="{cy}" r="118" fill="url(#soft)"/></mask></defs>
 <g mask="url(#hole)"><g class="in">
-<text x="{PAD}" y="80" font-size="22" fill="{t['muted']}">Hi, I'm Siddita Varma, a Business Analyst who builds</text>
-<text x="{PAD}" y="148" font-size="58" font-family="{SERIF}" fill="{t['ink']}">Business problems in.</text>
-<text x="{PAD}" y="210" font-size="58" font-family="{SERIF}" font-style="italic" fill="{t['accent']}">Working software out.</text>
-{pills(t, PAD, 232, ["Python", "SQL", "FastAPI", "RAG", "AI automation", "Stakeholder workshops"])}
+<text x="{PAD}" y="76" font-size="22" fill="{t['muted']}">Hi, I'm Siddita Varma</text>
+<text x="{PAD}" y="132" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("Business Analysis | Software Analyst & Developer")}</text>
+<text x="{PAD}" y="184" font-size="36" font-family="{SERIF}" fill="{t['ink']}">{esc("SQL, Python & AI Automation | Event Host & Judge")}</text>
+<text x="{PAD}" y="236" font-size="36" font-family="{SERIF}" font-style="italic" fill="{t['accent']}">Tech Creator with 400K+ Views across YouTube and Instagram</text>
 </g>
 </g>{''.join(cells)}<g class="trip"><g class="waddle">{owl(900, gy + 6, 1.0, t['owl'])}</g></g>"""
     panel("hero", H, inner, css)
@@ -271,7 +271,7 @@ def connect():
                 f'<circle cx="{PAD+56}" cy="200" r="56" fill="{t["accent"]}"/>'
                 f'<text x="{PAD+56}" y="215" text-anchor="middle" font-size="40" font-weight="700" fill="{t["on_accent"]}">SV</text>'
                 f'<text x="{PAD+140}" y="192" font-size="34" font-family="{SERIF}" fill="{t["ink"]}">Siddita Varma</text>'
-                f'<text x="{PAD+140}" y="228" font-size="21" fill="{t["muted"]}">Business Analysis · Software Analyst &amp; Developer</text>'
+                f'<text x="{PAD+140}" y="228" font-size="21" fill="{t["muted"]}">Business Analysis | Software Analyst &amp; Developer</text>'
                 f'<g class="pulse"><rect x="{W-PAD-310}" y="171" width="310" height="58" rx="29" fill="{t["linkedin"]}"/>'
                 f'<text x="{W-PAD-155}" y="208" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Connect on LinkedIn →</text></g>')
     panel("connect", H, inner, css)

@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
-  <img src="assets/hero-light.svg" width="100%" alt="Siddita Varma: Business problems in. Working software out. An owl in glasses peeks out of a twinkling contribution grid." />
+  <img src="assets/hero-light.svg" width="100%" alt="Siddita Varma: Business Analysis | Software Analyst &amp; Developer | SQL, Python &amp; AI Automation | Event Host &amp; Judge | Tech Creator with 400K+ Views across YouTube and Instagram. An owl in glasses peeks out of a twinkling contribution grid." />
 </picture>
 </p>
 
