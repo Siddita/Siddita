@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="702" viewBox="0 0 1200 702" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<style>
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+.in { animation: in .9s ease-out both; }
+@keyframes in { from { opacity: 0 } to { opacity: 1 } }
+</style>
+<defs><clipPath id="clip"><rect width="1200" height="702" rx="18"/></clipPath></defs>
+<g clip-path="url(#clip)"><rect width="1200" height="702" fill="#1E1C19"/><circle cx="54" cy="58" r="6" fill="#93A9F2"/><text x="72" y="68" font-size="32" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Selected work</text><text x="48" y="104" font-size="20" fill="#B3AA9E">Analysis that shipped, and things I built</text><g class="in" style="animation-delay:0.00s" transform="translate(48 130)">
+<rect width="540" height="250" rx="14" fill="#26231F" stroke="#3A3631"/>
+<text x="28" y="52" font-size="28" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Teacher workflow automation</text>
+<rect x="28" y="70" width="144" height="30" rx="15" fill="#2A2824"/>
+<text x="100.0" y="91" text-anchor="middle" font-size="17" font-weight="600" fill="#93A9F2">Work · Orion</text>
+<text x="28" y="138" font-size="21" fill="#B3AA9E">Mapped teacher and admin workflows, then</text><text x="28" y="166" font-size="21" fill="#B3AA9E">shipped a RAG assistant and AI planner:</text><text x="28" y="194" font-size="21" fill="#B3AA9E">up to 75% less manual work.</text>
+<text x="28" y="230" font-size="19" font-weight="600" fill="#EFEAE3">Python · FastAPI · Claude</text></g><g class="in" style="animation-delay:0.15s" transform="translate(612 130)">
+<rect width="540" height="250" rx="14" fill="#26231F" stroke="#3A3631"/>
+<text x="28" y="52" font-size="28" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Predictive maintenance assistant</text>
+<rect x="28" y="70" width="144" height="30" rx="15" fill="#2A2824"/>
+<text x="100.0" y="91" text-anchor="middle" font-size="17" font-weight="600" fill="#93A9F2">Work · Bosch</text>
+<text x="28" y="138" font-size="21" fill="#B3AA9E">Multi-agent chatbot and maintenance</text><text x="28" y="166" font-size="21" fill="#B3AA9E">dashboards over 10M+ manufacturing</text><text x="28" y="194" font-size="21" fill="#B3AA9E">log records.</text>
+<text x="28" y="230" font-size="19" font-weight="600" fill="#EFEAE3">Hadoop · LangChain · Next.js</text></g><g class="in" style="animation-delay:0.30s" transform="translate(48 404)">
+<rect width="540" height="250" rx="14" fill="#26231F" stroke="#3A3631"/>
+<text x="28" y="52" font-size="28" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">AskDocs</text>
+<rect x="28" y="70" width="74" height="30" rx="15" fill="#2A2824"/>
+<text x="65.0" y="91" text-anchor="middle" font-size="17" font-weight="600" fill="#93A9F2">Build</text>
+<text x="28" y="138" font-size="21" fill="#B3AA9E">RAG + agent assistant that answers</text><text x="28" y="166" font-size="21" fill="#B3AA9E">questions from your own documents,</text><text x="28" y="194" font-size="21" fill="#B3AA9E">with sources.</text>
+<text x="28" y="230" font-size="19" font-weight="600" fill="#EFEAE3">Python · RAG · Agents</text></g><g class="in" style="animation-delay:0.45s" transform="translate(612 404)">
+<rect width="540" height="250" rx="14" fill="#26231F" stroke="#3A3631"/>
+<text x="28" y="52" font-size="28" font-family="Georgia, 'Times New Roman', serif" fill="#EFEAE3">Blackstart City</text>
+<rect x="28" y="70" width="204" height="30" rx="15" fill="#2A2824"/>
+<text x="130.0" y="91" text-anchor="middle" font-size="17" font-weight="600" fill="#93A9F2">Hackathon finalist</text>
+<text x="28" y="138" font-size="21" fill="#B3AA9E">Reinforcement learning that plans</text><text x="28" y="166" font-size="21" fill="#B3AA9E">power-grid recovery after a blackout.</text><text x="28" y="194" font-size="21" fill="#B3AA9E">Meta PyTorch OpenEnv build.</text>
+<text x="28" y="230" font-size="19" font-weight="600" fill="#EFEAE3">Python · RL · PyTorch</text></g></g>
+<rect x=".5" y=".5" width="1199" height="701" rx="18" fill="none" stroke="#3A3631"/>
+</svg>
