@@ -32,29 +32,29 @@ BASE_CSS = """
 """
 
 
-def panel(name, h, inner, css=""):
+def panel(name, h, inner, css="", w=W):
     for tname, t in THEMES.items():
-        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" font-family="{FONT}">
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">
 <style>{BASE_CSS}{css}</style>
-<defs><clipPath id="clip"><rect width="{W}" height="{h}" rx="18"/></clipPath></defs>
-<g clip-path="url(#clip)"><rect width="{W}" height="{h}" fill="{t['card']}"/>{inner(t)}</g>
-<rect x=".5" y=".5" width="{W-1}" height="{h-1}" rx="18" fill="none" stroke="{t['line']}"/>
+<defs><clipPath id="clip"><rect width="{w}" height="{h}" rx="18"/></clipPath></defs>
+<g clip-path="url(#clip)"><rect width="{w}" height="{h}" fill="{t['card']}"/>{inner(t)}</g>
+<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="18" fill="none" stroke="{t['line']}"/>
 </svg>"""
         with open(os.path.join(OUT, f"{name}-{tname}.svg"), "w", encoding="utf-8") as f:
             f.write(svg)
     print("built", name)
 
 
-def header(t, title, sub):
-    return (f'<circle cx="{PAD+6}" cy="58" r="6" fill="{t["accent"]}"/>'
-            f'<text x="{PAD+24}" y="68" font-size="32" font-family="{SERIF}" fill="{t["ink"]}">{esc(title)}</text>'
-            f'<text x="{PAD}" y="104" font-size="20" fill="{t["muted"]}">{esc(sub)}</text>')
+def header(t, title, sub, pad=PAD, sub_size=20):
+    return (f'<circle cx="{pad+6}" cy="58" r="6" fill="{t["accent"]}"/>'
+            f'<text x="{pad+24}" y="68" font-size="32" font-family="{SERIF}" fill="{t["ink"]}">{esc(title)}</text>'
+            f'<text x="{pad}" y="104" font-size="{sub_size}" fill="{t["muted"]}">{esc(sub)}</text>')
 
 
-def edge_fades(t, y, h):
+def edge_fades(t, y, h, w=W):
     return (f'<defs><linearGradient id="fl"><stop offset="0" stop-color="{t["card"]}"/><stop offset="1" stop-color="{t["card"]}" stop-opacity="0"/></linearGradient>'
             f'<linearGradient id="fr" x1="1" x2="0"><stop offset="0" stop-color="{t["card"]}"/><stop offset="1" stop-color="{t["card"]}" stop-opacity="0"/></linearGradient></defs>'
-            f'<rect y="{y}" width="80" height="{h}" fill="url(#fl)"/><rect x="{W-80}" y="{y}" width="80" height="{h}" fill="url(#fr)"/>')
+            f'<rect y="{y}" width="80" height="{h}" fill="url(#fl)"/><rect x="{w-80}" y="{y}" width="80" height="{h}" fill="url(#fr)"/>')
 
 
 def owl(x, y, s, o):
@@ -148,28 +148,63 @@ def impact():
     panel("impact", H, inner, css)
 
 
-# 3. Quote --------------------------------------------------------------
-def quote():
-    H = 310
-    lines = ["I like finding what's actually broken in a workflow,", "then building something that fixes it."]
-    n = sum(len(l.split()) for l in lines)
-    end = 0.3 + n * 0.14
-    css = f""".w {{ animation: lit .5s ease-out both; }}
+# 3. How I work: a business-analysis process ----------------------------
+STEPS = [  # (title, desktop lines, phone line)
+    ("Listen", ["Stakeholder interviews", "and workshops to find", "the real problem"], "Stakeholder interviews and workshops"),
+    ("Map", ["As-is and to-be process", "maps that show where", "time and money leak"], "As-is and to-be process maps"),
+    ("Define", ["Requirements, user", "stories and acceptance", "criteria teams can build"], "Requirements, user stories, acceptance criteria"),
+    ("Measure", ["SQL and KPIs to prove", "the change worked,", "then UAT and adoption"], "SQL, KPIs, UAT and adoption"),
+]
+WORK_SUB = "Business analysis, from first conversation to measured result"
+
+
+def work_css(n_words):
+    end = 0.3 + n_words * 0.12
+    return f""".w {{ animation: lit .5s ease-out both; }}
 @keyframes lit {{ from {{ opacity: .15 }} to {{ opacity: 1 }} }}
-.u {{ stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw .9s {end:.2f}s ease-out forwards; }}
-@keyframes draw {{ to {{ stroke-dashoffset: 0 }} }}"""
+.step {{ animation: step .6s ease-out both; }}
+@keyframes step {{ from {{ opacity: 0; transform: translateY(14px) }} to {{ opacity: 1; transform: none }} }}
+.flow {{ stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }}
+@keyframes flow {{ to {{ stroke-dashoffset: -14 }} }}
+.ring {{ transform-box: fill-box; transform-origin: center; animation: ring 8s ease-in-out {end:.2f}s infinite; }}
+@keyframes ring {{ 0%,20%,100% {{ transform: scale(1) }} 10% {{ transform: scale(1.18) }} }}"""
+
+
+def quote_lines(t, lines, x, y0, step, size):
+    """Words light up one by one; the closing words are in the accent colour."""
+    k, out = 0, []
+    for li, line in enumerate(lines):
+        spans = []
+        for word in line.split():
+            col = t["accent"] if word in ("act", "on.") else t["ink"]
+            spans.append(f'<tspan class="w" fill="{col}" style="animation-delay:{0.3+k*0.12:.2f}s">{esc(word)} </tspan>')
+            k += 1
+        out.append(f'<text x="{x}" y="{y0+li*step}" font-size="{size}" font-family="{SERIF}" font-style="italic">{"".join(spans)}</text>')
+    return "".join(out), k
+
+
+def quote():
+    lines = ["I find what's actually broken in a process,", "and turn it into requirements people can act on."]
+    g = 24
+    cw = (W - 2 * PAD - 3 * g) // 4
+    H = 130 + 150 + 28 + 206 + PAD
     def inner(t):
-        k, out = 0, []
-        for li, line in enumerate(lines):
-            spans = []
-            for word in line.split():
-                spans.append(f'<tspan class="w" style="animation-delay:{0.3+k*0.14:.2f}s">{esc(word)} </tspan>')
-                k += 1
-            out.append(f'<text x="{PAD+40}" y="{186+li*54}" font-size="40" font-family="{SERIF}" font-style="italic" fill="{t["ink"]}">{"".join(spans)}</text>')
-        return (header(t, "How I work", "The one line that sums me up") +
-                f'<rect x="{PAD}" y="130" width="{W-2*PAD}" height="146" rx="14" fill="{t["tint"]}"/>' + "".join(out) +
-                f'<path class="u" d="M{PAD+585} 256 C {PAD+640} 250, {PAD+720} 250, {PAD+790} 255" stroke="{t["accent"]}" stroke-width="5" fill="none" stroke-linecap="round"/>')
-    panel("quote", H, inner, css)
+        q, n = quote_lines(t, lines, PAD + 36, 192, 50, 36)
+        out = [header(t, "How I work", WORK_SUB),
+               f'<rect x="{PAD}" y="130" width="{W-2*PAD}" height="150" rx="14" fill="{t["tint"]}"/>', q]
+        y = 308
+        for i, (title, desc, _) in enumerate(STEPS):
+            x, d = PAD + i * (cw + g), 0.9 + i * 0.35
+            if i:
+                out.append(f'<path class="flow" d="M{x-g+2} {y+60} h{g-4}" stroke="{t["accent"]}" stroke-width="3"/>')
+            out.append(f'<g class="step" style="animation-delay:{d:.2f}s"><rect x="{x}" y="{y}" width="{cw}" height="206" rx="14" fill="{t["tile"]}" stroke="{t["line"]}"/>'
+                       f'<g class="ring" style="animation-delay:{1.6+i*2:.2f}s"><circle cx="{x+44}" cy="{y+60}" r="22" fill="{t["accent"]}"/></g>'
+                       f'<text x="{x+44}" y="{y+68}" text-anchor="middle" font-size="22" font-weight="700" fill="{t["on_accent"]}">{i+1}</text>'
+                       f'<text x="{x+80}" y="{y+70}" font-size="28" font-family="{SERIF}" fill="{t["ink"]}">{title}</text>'
+                       + "".join(f'<text x="{x+24}" y="{y+128+j*30}" font-size="20" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(desc))
+                       + '</g>')
+        return "".join(out)
+    panel("quote", H, inner, work_css(sum(len(l.split()) for l in lines)))
 
 
 # 4. Projects -----------------------------------------------------------
@@ -277,8 +312,178 @@ def connect():
     panel("connect", H, inner, css)
 
 
+# Phone layouts ---------------------------------------------------------
+# A phone shows the README about 340-400px wide. These are 600 wide with larger
+# type, so body text lands at about 13px or more. README picks them by screen width.
+MW, MP = 600, 32
+
+
+def mheader(t, title, sub):
+    return header(t, title, sub, pad=MP, sub_size=22)
+
+
+def hero_m():
+    H, gy, cell, gap, s = 590, 410, 22, 3, 0.75
+    ox = 430
+    css = f"""
+.tw {{ animation: tw 6s ease-in-out infinite; }}
+@keyframes tw {{ 0%,100% {{ opacity: 1 }} 45% {{ opacity: .2 }} 60% {{ opacity: 1 }} }}
+.trip {{ animation: trip 16s ease-in-out infinite; }}
+@keyframes trip {{
+  0%,5% {{ transform: translate(0,180px) }} 12%,18% {{ transform: translate(0,0) }}
+  25% {{ transform: translate(-10px,-190px) }} 52%,60% {{ transform: translate(-380px,-190px) }}
+  84% {{ transform: translate(-10px,-190px) }} 91% {{ transform: translate(0,0) }} 97%,100% {{ transform: translate(0,180px) }} }}
+.waddle {{ transform-box: fill-box; transform-origin: 50% 100%; animation: waddle .6s ease-in-out infinite alternate; }}
+@keyframes waddle {{ from {{ transform: rotate(-5deg) }} to {{ transform: rotate(5deg) }} }}
+.lids {{ transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: blink 3.5s infinite; }}
+@keyframes blink {{ 0%,90%,100% {{ transform: scaleY(0) }} 94% {{ transform: scaleY(1) }} }}
+"""
+    lines = [("Business Analysis", "ink", ""), ("Software Analyst & Developer", "ink", ""),
+             ("SQL, Python & AI Automation", "ink", ""), ("Event Host & Judge", "ink", ""),
+             ("Tech Creator with 400K+ Views", "accent", "italic"), ("across YouTube and Instagram", "accent", "italic")]
+    def inner(t):
+        random.seed(7)
+        cells = []
+        for c in range(24):
+            for r in range(7):
+                x, y, roll = c * (cell + gap) + 2, gy + r * (cell + gap), random.random()
+                if roll < 0.15:
+                    cells.append(f'<rect class="tw" style="animation-delay:{random.uniform(0,6):.2f}s" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{random.choice(t["grid"])}"/>')
+                elif roll < 0.6:
+                    cells.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{random.choice(t["greys"])}"/>')
+        cx, cy = ox + 80 * s, gy + 4 + 92 * s
+        text = "".join(f'<text x="{MP}" y="{122+i*46+(12 if i >= 4 else 0)}" font-size="34" font-family="{SERIF}" font-style="{st or "normal"}" fill="{t[col]}">{esc(l)}</text>'
+                       for i, (l, col, st) in enumerate(lines))
+        return f"""<defs><radialGradient id="soft"><stop offset=".7" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="{MW}" height="{H}"><rect width="{MW}" height="{H}" fill="#fff"/>
+<circle class="trip" cx="{cx}" cy="{cy}" r="92" fill="url(#soft)"/></mask></defs>
+<g mask="url(#hole)"><g class="in"><text x="{MP}" y="70" font-size="24" fill="{t['muted']}">Hi, I'm Siddita Varma</text>{text}</g></g>
+{''.join(cells)}<g class="trip"><g class="waddle">{owl(ox, gy + 4, s, t['owl'])}</g></g>"""
+    panel("hero-m", H, inner, css, MW)
+
+
+def impact_m():
+    H, cw, g = 320, 300, 20
+    span = len(STATS) * (cw + g)
+    css = f""".slide {{ animation: slide 30s linear infinite; }}
+@keyframes slide {{ from {{ transform: translateX({MP}px) }} to {{ transform: translateX({MP - span}px) }} }}"""
+    def inner(t):
+        cards = "".join(
+            f'<g transform="translate({i*(cw+g)} 132)"><rect width="{cw}" height="160" rx="14" fill="{t["tile"]}" stroke="{t["line"]}"/>'
+            f'<text x="22" y="62" font-size="42" font-weight="700" fill="{t["accent"]}">{esc(a)}</text>'
+            f'<text x="22" y="102" font-size="24" fill="{t["ink"]}">{esc(b)}</text>'
+            f'<text x="22" y="134" font-size="22" fill="{t["muted"]}">{esc(c)}</text></g>'
+            for i, (a, b, c) in enumerate(STATS + STATS))
+        return mheader(t, "Impact", "Numbers from my work so far") + f'<g class="slide">{cards}</g>' + edge_fades(t, 122, 180, MW)
+    panel("impact-m", H, inner, css, MW)
+
+
+def quote_m():
+    lines = ["I find what's actually broken", "in a process, and turn it into", "requirements people can act on."]
+    rh = 104
+    H = 130 + 170 + 24 + len(STEPS) * rh + 16
+    def inner(t):
+        q, n = quote_lines(t, lines, MP + 24, 180, 42, 30)
+        out = [mheader(t, "How I work", "From first conversation to measured result"),
+               f'<rect x="{MP}" y="130" width="{MW-2*MP}" height="170" rx="14" fill="{t["tint"]}"/>', q]
+        y0 = 330
+        out.append(f'<path class="flow" d="M{MP+30} {y0+30} V{y0+(len(STEPS)-1)*rh+30}" stroke="{t["accent"]}" stroke-width="3"/>')
+        for i, (title, _, line) in enumerate(STEPS):
+            y, d = y0 + i * rh, 0.9 + i * 0.35
+            out.append(f'<g class="step" style="animation-delay:{d:.2f}s">'
+                       f'<g class="ring" style="animation-delay:{1.6+i*2:.2f}s"><circle cx="{MP+30}" cy="{y+30}" r="24" fill="{t["accent"]}"/></g>'
+                       f'<text x="{MP+30}" y="{y+39}" text-anchor="middle" font-size="24" font-weight="700" fill="{t["on_accent"]}">{i+1}</text>'
+                       f'<text x="{MP+76}" y="{y+30}" font-size="30" font-family="{SERIF}" fill="{t["ink"]}">{title}</text>'
+                       f'<text x="{MP+76}" y="{y+64}" font-size="22" fill="{t["muted"]}">{esc(line)}</text></g>')
+        return "".join(out)
+    panel("quote-m", H, inner, work_css(sum(len(l.split()) for l in lines)), MW)
+
+
+def projects_m():
+    g, cw, ch = 20, MW - 2 * MP, 236
+    H = 130 + 4 * ch + 3 * g + MP
+    def inner(t):
+        out = []
+        for i, (title, tag, desc, stack) in enumerate(PROJECTS):
+            y = 130 + i * (ch + g)
+            tw = 26 + len(tag) * 11
+            out.append(f"""<g class="in" style="animation-delay:{i*0.15:.2f}s" transform="translate({MP} {y})">
+<rect width="{cw}" height="{ch}" rx="14" fill="{t['tile']}" stroke="{t['line']}"/>
+<text x="24" y="48" font-size="28" font-family="{SERIF}" fill="{t['ink']}">{esc(title)}</text>
+<rect x="24" y="64" width="{tw}" height="32" rx="16" fill="{t['tint']}"/>
+<text x="{24+tw/2}" y="87" text-anchor="middle" font-size="19" font-weight="600" fill="{t['accent']}">{esc(tag)}</text>
+{''.join(f'<text x="24" y="{130+j*30}" font-size="22" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(desc))}
+<text x="24" y="{ch-16}" font-size="21" font-weight="600" fill="{t['ink']}">{esc(stack)}</text></g>""")
+        return mheader(t, "Selected work", "Analysis that shipped, and things I built") + "".join(out)
+    panel("projects-m", H, inner, "", MW)
+
+
+def experience_m():
+    # The same journey, turned vertical: scribble at the top, stops going down, flower last.
+    ys = [300, 460, 620]
+    H = 860
+    x0 = MP + 30
+    css = """.draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 3s ease-in-out .2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+.pop { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes pop { from { transform: scale(0) } to { transform: scale(1) } }
+.bloom { transform-box: fill-box; transform-origin: center; animation: bloom 1s cubic-bezier(.3,1.5,.5,1) 3.1s both, sway 4s ease-in-out 4.1s infinite alternate; }
+@keyframes bloom { from { transform: scale(0) rotate(-60deg) } to { transform: scale(1) rotate(0) } }
+@keyframes sway { from { transform: rotate(-6deg) } to { transform: rotate(6deg) } }"""
+    def inner(t):
+        pts = []
+        for k in range(0, 121):
+            tt = k / 120 * 3 * 2 * math.pi
+            pts.append((x0 + 14 * math.cos(tt) - 14, 130 + 2.4 * tt - 12 * math.sin(tt)))
+        d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+        prev = pts[-1]
+        for y in ys:
+            my = (prev[1] + y) / 2
+            d += f" C{prev[0]+30:.1f} {my:.1f} {x0-30} {my:.1f} {x0} {y}"
+            prev = (x0, y)
+        out = [mheader(t, "Experience", "From messy workflows to working solutions"),
+               f'<path class="draw" d="{d}" fill="none" stroke="{t["ink"]}" stroke-width="2.5" stroke-linecap="round"/>',
+               f'<text x="{x0+34}" y="{176}" font-size="20" font-style="italic" font-family="{SERIF}" fill="{t["muted"]}">messy workflow</text>']
+        n = len(STOPS)
+        for k, ((_, _, date, role, org, _, _), y) in enumerate(zip(STOPS, ys)):
+            delay = 0.6 + k * 0.6
+            out.append(f'<g class="pop" style="animation-delay:{delay-0.2:.2f}s"><ellipse cx="{x0+22}" cy="{y-70}" rx="12" ry="6" transform="rotate(-35 {x0+22} {y-70})" fill="{t["leaf"]}"/></g>')
+            if k == n - 1:
+                petals = "".join(f'<ellipse cx="{x0}" cy="{y-17}" rx="10" ry="18" transform="rotate({a} {x0} {y})" fill="{t["petal"]}" stroke="{t["accent"]}" stroke-width="2"/>' for a in range(0, 360, 60))
+                out.append(f'<g class="bloom">{petals}<circle cx="{x0}" cy="{y}" r="8" fill="{t["accent"]}"/></g>')
+            else:
+                out.append(f'<g class="pop" style="animation-delay:{delay:.2f}s"><circle cx="{x0}" cy="{y}" r="11" fill="{t["card"]}" stroke="{t["accent"]}" stroke-width="3"/><circle cx="{x0}" cy="{y}" r="4" fill="{t["accent"]}"/></g>')
+            tx = x0 + 52
+            out.append(f'<g class="in" style="animation-delay:{delay+0.15:.2f}s">'
+                       f'<text x="{tx}" y="{y-34}" font-size="20" fill="{t["accent"]}">{esc(date)}</text>'
+                       f'<text x="{tx}" y="{y+2}" font-size="27" font-family="{SERIF}" fill="{t["ink"]}">{esc(role)}</text>'
+                       f'<text x="{tx}" y="{y+34}" font-size="22" fill="{t["muted"]}">{esc(org)}</text></g>')
+        out.append(f'<line x1="{MP}" x2="{MW-MP}" y1="{H-150}" y2="{H-150}" stroke="{t["line"]}"/>')
+        for j, l in enumerate(["Also: Secretary, IEEE & Rotaract", "Meta PyTorch OpenEnv finalist · Inceptrix judge", "Riavo Avenue co-founder · 20+ events"]):
+            out.append(f'<text x="{MP}" y="{H-108+j*34}" font-size="21" fill="{t["muted"]}">{esc(l)}</text>')
+        return "".join(out)
+    panel("experience-m", H, inner, css, MW)
+
+
+def connect_m():
+    H = 400
+    css = """.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.03) } }"""
+    def inner(t):
+        return (mheader(t, "Let's connect", "Open to Business Analyst roles in Bengaluru") +
+                f'<circle cx="{MP+50}" cy="196" r="50" fill="{t["accent"]}"/>'
+                f'<text x="{MP+50}" y="210" text-anchor="middle" font-size="36" font-weight="700" fill="{t["on_accent"]}">SV</text>'
+                f'<text x="{MP+122}" y="180" font-size="32" font-family="{SERIF}" fill="{t["ink"]}">Siddita Varma</text>'
+                f'<text x="{MP+122}" y="214" font-size="21" fill="{t["muted"]}">Business Analysis</text>'
+                f'<text x="{MP+122}" y="242" font-size="21" fill="{t["muted"]}">Software Analyst &amp; Developer</text>'
+                f'<g class="pulse"><rect x="{MP}" y="290" width="{MW-2*MP}" height="68" rx="34" fill="{t["linkedin"]}"/>'
+                f'<text x="{MW/2}" y="333" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Connect on LinkedIn →</text></g>')
+    panel("connect-m", H, inner, css, MW)
+
+
 if __name__ == "__main__":
     for old in os.listdir(OUT):
         if old.endswith(".svg"):
             os.remove(os.path.join(OUT, old))
     hero(); impact(); quote(); projects(); experience(); connect()
+    hero_m(); impact_m(); quote_m(); projects_m(); experience_m(); connect_m()
