@@ -152,22 +152,26 @@ def impact():
 STEPS = [  # (title, desktop lines, phone line)
     ("Listen", ["Stakeholder interviews", "and workshops to find", "the real problem"], "Stakeholder interviews and workshops"),
     ("Map", ["As-is and to-be process", "maps that show where", "time and money leak"], "As-is and to-be process maps"),
-    ("Define", ["Requirements, user", "stories and acceptance", "criteria teams can build"], "Requirements, user stories, acceptance criteria"),
+    ("Define", ["Requirements, user", "stories and acceptance", "criteria teams can build"], "User stories and acceptance criteria"),
     ("Measure", ["SQL and KPIs to prove", "the change worked,", "then UAT and adoption"], "SQL, KPIs, UAT and adoption"),
 ]
 WORK_SUB = "Business analysis, from first conversation to measured result"
 
 
 def work_css(n_words):
-    end = 0.3 + n_words * 0.12
-    return f""".w {{ animation: lit .5s ease-out both; }}
-@keyframes lit {{ from {{ opacity: .15 }} to {{ opacity: 1 }} }}
-.step {{ animation: step .6s ease-out both; }}
-@keyframes step {{ from {{ opacity: 0; transform: translateY(14px) }} to {{ opacity: 1; transform: none }} }}
-.flow {{ stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }}
-@keyframes flow {{ to {{ stroke-dashoffset: -14 }} }}
-.ring {{ transform-box: fill-box; transform-origin: center; animation: ring 8s ease-in-out {end:.2f}s infinite; }}
-@keyframes ring {{ 0%,20%,100% {{ transform: scale(1) }} 10% {{ transform: scale(1.18) }} }}"""
+    """Loops: the quote re-lights every 12 s; a spotlight walks steps 1-4 every 8 s."""
+    return """.w { animation: lit 12s ease-out infinite both; }
+@keyframes lit { 0% { opacity: .15 } 4%,88% { opacity: 1 } 94%,100% { opacity: .15 } }
+.step { animation: step .6s ease-out both; }
+@keyframes step { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+.flow { stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14 } }
+.lift { animation: lift 8s ease-in-out infinite both; }
+@keyframes lift { 0%,27%,100% { transform: none } 4%,22% { transform: translateY(-6px) } }
+.hi { animation: hi 8s ease-in-out infinite both; }
+@keyframes hi { 0%,27%,100% { opacity: 0 } 4%,22% { opacity: 1 } }
+.ring { transform-box: fill-box; transform-origin: center; animation: ring 8s ease-in-out infinite both; }
+@keyframes ring { 0%,14%,100% { transform: scale(1) } 6% { transform: scale(1.2) } }"""
 
 
 def quote_lines(t, lines, x, y0, step, size):
@@ -197,12 +201,14 @@ def quote():
             x, d = PAD + i * (cw + g), 0.9 + i * 0.35
             if i:
                 out.append(f'<path class="flow" d="M{x-g+2} {y+60} h{g-4}" stroke="{t["accent"]}" stroke-width="3"/>')
-            out.append(f'<g class="step" style="animation-delay:{d:.2f}s"><rect x="{x}" y="{y}" width="{cw}" height="206" rx="14" fill="{t["tile"]}" stroke="{t["line"]}"/>'
-                       f'<g class="ring" style="animation-delay:{1.6+i*2:.2f}s"><circle cx="{x+44}" cy="{y+60}" r="22" fill="{t["accent"]}"/></g>'
+            sd = f'style="animation-delay:{1.5+i*2:.2f}s"'
+            out.append(f'<g class="step" style="animation-delay:{d:.2f}s"><g class="lift" {sd}><rect x="{x}" y="{y}" width="{cw}" height="206" rx="14" fill="{t["tile"]}" stroke="{t["line"]}"/>'
+                       f'<rect class="hi" {sd} x="{x}" y="{y}" width="{cw}" height="206" rx="14" fill="none" stroke="{t["accent"]}" stroke-width="2.5"/>'
+                       f'<g class="ring" {sd}><circle cx="{x+44}" cy="{y+60}" r="22" fill="{t["accent"]}"/></g>'
                        f'<text x="{x+44}" y="{y+68}" text-anchor="middle" font-size="22" font-weight="700" fill="{t["on_accent"]}">{i+1}</text>'
                        f'<text x="{x+80}" y="{y+70}" font-size="28" font-family="{SERIF}" fill="{t["ink"]}">{title}</text>'
                        + "".join(f'<text x="{x+24}" y="{y+128+j*30}" font-size="20" fill="{t["muted"]}">{esc(l)}</text>' for j, l in enumerate(desc))
-                       + '</g>')
+                       + '</g></g>')
         return "".join(out)
     panel("quote", H, inner, work_css(sum(len(l.split()) for l in lines)))
 
@@ -398,11 +404,13 @@ def quote_m():
         out.append(f'<path class="flow" d="M{MP+30} {y0+30} V{y0+(len(STEPS)-1)*rh+30}" stroke="{t["accent"]}" stroke-width="3"/>')
         for i, (title, _, line) in enumerate(STEPS):
             y, d = y0 + i * rh, 0.9 + i * 0.35
+            sd = f'style="animation-delay:{1.5+i*2:.2f}s"'
+            out.append(f'<rect class="hi" {sd} x="{MP+64}" y="{y-6}" width="{MW-2*MP-64}" height="86" rx="14" fill="{t["tint"]}" stroke="{t["accent"]}" stroke-width="2"/>')
             out.append(f'<g class="step" style="animation-delay:{d:.2f}s">'
-                       f'<g class="ring" style="animation-delay:{1.6+i*2:.2f}s"><circle cx="{MP+30}" cy="{y+30}" r="24" fill="{t["accent"]}"/></g>'
+                       f'<g class="ring" {sd}><circle cx="{MP+30}" cy="{y+30}" r="24" fill="{t["accent"]}"/></g>'
                        f'<text x="{MP+30}" y="{y+39}" text-anchor="middle" font-size="24" font-weight="700" fill="{t["on_accent"]}">{i+1}</text>'
-                       f'<text x="{MP+76}" y="{y+30}" font-size="30" font-family="{SERIF}" fill="{t["ink"]}">{title}</text>'
-                       f'<text x="{MP+76}" y="{y+64}" font-size="22" fill="{t["muted"]}">{esc(line)}</text></g>')
+                       f'<text x="{MP+80}" y="{y+30}" font-size="30" font-family="{SERIF}" fill="{t["ink"]}">{title}</text>'
+                       f'<text x="{MP+80}" y="{y+64}" font-size="22" fill="{t["muted"]}">{esc(line)}</text></g>')
         return "".join(out)
     panel("quote-m", H, inner, work_css(sum(len(l.split()) for l in lines)), MW)
 
